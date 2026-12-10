@@ -1,0 +1,122 @@
+/* Panneau des touches (addendum 0.2 §7) : il prend la place des réglages du menu parent. */
+.parent-menu.show-panel > form.parent-card {
+  display: none;
+}
+.bindings-card {
+  display: none;
+}
+.bindings-card.open {
+  display: grid;
+}
+/* Une seule colonne, même sur écran large (le tableau est déjà large). */
+@media (min-width: 820px) {
+  .parent-card.bindings-card {
+    width: min(760px, 100%);
+    grid-template-columns: 1fr;
+  }
+}
+.bindings-pad {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b5566;
+}
+.bindings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.bindings-table th {
+  padding: 0 8px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: #5b5566;
+}
+.bindings-table th:first-child {
+  text-align: left;
+}
+.bindings-table td {
+  padding: 4px 8px;
+  border-top: 1px solid #ecdcbf;
+  text-align: center;
+  vertical-align: middle;
+}
+.bindings-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.bindings-table td:last-child {
+  text-align: right;
+}
+.bindings-table tr.capturing td {
+  background: #e3f0fc;
+}
+.bindings-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: middle;
+  font-size: 18px;
+}
+.bindings-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: #55505f;
+}
+.bindings-icon .hud-go {
+  display: none;
+}
+/* Le symbole : la pastille de la manette ou la touche du clavier, comme dans le HUD. */
+.bindings-glyph {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 70%, #000);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+/*
+ * Tailles en px, jamais en % : la pastille n'a pas de largeur fixe, et Safari 26 (iPad, recette
+ * 0.8.1) résolvait le % contre la largeur de la cellule et étirait la pastille en ovale.
+ */
+.bindings-glyph svg {
+  width: 16px;
+  height: 16px;
+}
+.bindings-glyph.key svg {
+  width: 19px;
+  height: 19px;
+}
+.bindings-glyph.wide svg {
+  width: 24px;
+  height: 24px;
+}
+.bindings-card select {
+  max-width: none;
+}
+.bindings-glyph.key {
+  border-radius: 8px;
+  border: 2px solid #d9c6a3;
+  box-shadow: 0 2px 0 #d9c6a3;
+  color: #2a2733;
+}
+.bindings-glyph.wide {
+  min-width: 64px;
+}
+.bindings-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f6fb0;
+}

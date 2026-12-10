@@ -1,0 +1,52 @@
+/* Album des photos-souvenirs (addendum 0.2 §8) : il prend la place des réglages du menu parent. */
+.photo-album {
+  display: none;
+}
+.photo-album.open {
+  display: grid;
+}
+@media (min-width: 820px) {
+  .parent-card.photo-album {
+    width: min(900px, 100%);
+    grid-template-columns: 1fr;
+  }
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+.photo-card {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.photo-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+.photo-card figcaption {
+  font-size: 14px;
+  color: #5b5566;
+}
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.photo-actions a {
+  text-decoration: none;
+}
+.photo-actions .confirm {
+  background: #e5484d;
+  border-color: #e5484d;
+  color: #fff;
+}
+.photo-empty {
+  margin: 0;
+  font-size: 15px;
+  color: #5b5566;
+}

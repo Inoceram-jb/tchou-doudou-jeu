@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 3,
+  "settings": {
+    "bindings": {
+      "pads": {
+        "0079:0011": {
+          "controls": { "ACCELERATE": "B", "BRAKE": "A" },
+          "glyphs": "auto"
+        }
+      }
+    }
+  }
+}

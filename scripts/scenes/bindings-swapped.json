@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 3,
+  "settings": {
+    "bindings": {
+      "keyboard": { "ACCELERATE": "KeyW" },
+      "pads": {
+        "Xbox 360 Controller (XInput STANDARD GAMEPAD)": {
+          "controls": { "ACCELERATE": "X", "WHISTLE": "A", "CAMERA": "RB" },
+          "glyphs": "auto"
+        }
+      }
+    }
+  }
+}

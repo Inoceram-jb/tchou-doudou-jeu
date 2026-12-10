@@ -1,0 +1,435 @@
+{
+  "format": "tchou-padprobe/1",
+  "label": "sf30-android",
+  "id": "8Bitdo SF30 Pro (Vendor: 2dc8 Product: 6000)",
+  "mapping": "",
+  "buttonCount": 15,
+  "axisCount": 10,
+  "rest": {
+    "pressed": [],
+    "axes": [
+      0.0039,
+      0.0039,
+      0.0039,
+      -1,
+      -1,
+      0.0039,
+      0,
+      0,
+      0,
+      3.2857
+    ]
+  },
+  "steps": [
+    {
+      "position": "bottom",
+      "buttons": [
+        1
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          1
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "right",
+      "buttons": [
+        0
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          0
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "left",
+      "buttons": [
+        4
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          4
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "top",
+      "buttons": [
+        3
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          3
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "shoulderLeft",
+      "buttons": [
+        6
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          6
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "shoulderRight",
+      "buttons": [
+        7
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          7
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "triggerLeft",
+      "buttons": [
+        8
+      ],
+      "axes": [
+        {
+          "index": 4,
+          "value": 1
+        }
+      ],
+      "snapshot": {
+        "pressed": [
+          8
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "triggerRight",
+      "buttons": [
+        9
+      ],
+      "axes": [
+        {
+          "index": 3,
+          "value": 1
+        }
+      ],
+      "snapshot": {
+        "pressed": [
+          9
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "view",
+      "buttons": [
+        10
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          10
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "menu",
+      "buttons": [
+        11
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          11
+        ],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "dpadUp",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 9,
+          "value": -1
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "position": "dpadDown",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 9,
+          "value": 0.1429
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          0.1429
+        ]
+      }
+    },
+    {
+      "position": "dpadLeft",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 3,
+          "value": 1
+        },
+        {
+          "index": 9,
+          "value": 0.7143
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          0.7143
+        ]
+      }
+    },
+    {
+      "position": "dpadRight",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 4,
+          "value": 1
+        },
+        {
+          "index": 9,
+          "value": -0.4286
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          0.0039,
+          0.0039,
+          0.0039,
+          -1,
+          1,
+          0.0039,
+          0,
+          0,
+          0,
+          -0.4286
+        ]
+      }
+    },
+    {
+      "position": "stickLeft",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 0,
+          "value": -1
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          -1,
+          -0.2078,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    },
+    {
+      "position": "stickRight",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 0,
+          "value": 1
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          1,
+          0.0039,
+          0.0039,
+          -1,
+          -1,
+          0.0039,
+          0,
+          0,
+          0,
+          3.2857
+        ]
+      }
+    }
+  ],
+  "date": "2026-11-11",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+}

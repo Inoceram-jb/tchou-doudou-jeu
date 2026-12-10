@@ -1,0 +1,1136 @@
+/*
+ * Page d'accueil (addendum 0.5 B1, B3) : couleurs du jeu (`src/models/palette.ts`), Fredoka ;
+ * ciel en haut, herbe en bas ; images en cadres blancs ; boutons aux couleurs Xbox.
+ * Nuit : `[data-sky='night']` ; les couleurs déclarées par @property glissent d'un mode à l'autre.
+ */
+@property --site-sky {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a8dcf7;
+}
+@property --site-sky-low {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #cdeefc;
+}
+@property --site-hill-far {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a9de86;
+}
+@property --site-hill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8fd16a;
+}
+@property --site-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2a2733;
+}
+@property --site-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4d4858;
+}
+@property --site-on-ground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1f4a24;
+}
+
+.site {
+  --site-sky: #a8dcf7;
+  --site-sky-low: #cdeefc;
+  --site-hill-far: #a9de86;
+  --site-hill: #8fd16a;
+  --site-text: #2a2733;
+  --site-soft: #4d4858;
+  --site-on-ground: #1f4a24;
+  --site-stars: 0;
+  --site-swap: 1.4s;
+  /* Largeur du héros : assez compacte pour garder « Jouer » dans l'écran (1280×720, 1366×657)
+   * tout en laissant la place au débordement du train en bas à toute résolution bureau. */
+  --hero-w: min(940px, calc(100vw - 120px), max(480px, calc((100vh - 410px) * 16 / 9)));
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: Fredoka, system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--site-text);
+  background: linear-gradient(var(--site-sky), var(--site-sky-low));
+  transition:
+    --site-sky var(--site-swap) ease-in-out,
+    --site-sky-low var(--site-swap) ease-in-out,
+    --site-hill-far var(--site-swap) ease-in-out,
+    --site-hill var(--site-swap) ease-in-out,
+    --site-text var(--site-swap) ease-in-out,
+    --site-soft var(--site-swap) ease-in-out,
+    --site-on-ground var(--site-swap) ease-in-out;
+}
+
+.site[data-sky='night'] {
+  --site-sky: #2f4390;
+  --site-sky-low: #4a5fae;
+  --site-hill-far: #3c6f5a;
+  --site-hill: #2f5e47;
+  --site-text: #f6ead4;
+  --site-soft: #d8d2e6;
+  --site-on-ground: #f6ead4;
+  --site-stars: 1;
+}
+
+/* Étoiles : des points dans le haut de la page, la nuit. */
+.site::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1400px;
+  pointer-events: none;
+  opacity: var(--site-stars);
+  transition: opacity var(--site-swap) ease-in-out;
+  background-image:
+    radial-gradient(2px 2px at 8% 6%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 14%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 36% 4%, #fffa 50%, transparent 51%),
+    radial-gradient(2px 2px at 61% 9%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 74% 17%, #fff9 50%, transparent 51%),
+    radial-gradient(3px 3px at 91% 7%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 5% 40%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 95% 46%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 12% 70%, #fff9 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 76%, #fff8 50%, transparent 51%);
+}
+
+.site h2 {
+  margin: 0 0 28px;
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-weight: 700;
+}
+
+.site kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 34px;
+  padding: 0 9px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2a2733;
+  vertical-align: middle;
+  background: #fffaf0;
+  border-radius: 9px;
+  box-shadow:
+    0 3px 0 #c9b79a,
+    inset 0 0 0 2px #e3d4bb;
+}
+
+/* Haut : badge, astre (le bouton jour/nuit) */
+.site-top {
+  position: absolute;
+  inset: 20px 24px auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.site-version {
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8b5a2b;
+  background: #f6ead4;
+  border-radius: 999px;
+}
+
+/* FR | EN (addendum 1.0), à côté du soleil ; boutons assez grands pour le doigt. */
+.site-lang {
+  display: flex;
+  margin: 0 12px 0 auto;
+  overflow: hidden;
+  background: #f6ead4;
+  border-radius: 999px;
+}
+
+.site-lang button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8b5a2b;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.site-lang button[aria-pressed='true'] {
+  color: #fff;
+  background: #8b5a2b;
+}
+
+.site-lang button:focus-visible {
+  outline: 3px solid #2a2733;
+  outline-offset: -3px;
+}
+
+.site-sky {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  overflow: hidden; /* l'horizon : le soleil se couche, la lune se lève */
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.site-sky:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+}
+
+.site-sky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform var(--site-swap) ease-in-out,
+    opacity var(--site-swap) ease-in-out;
+}
+
+.site-moon,
+.site[data-sky='night'] .site-sun {
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+.site[data-sky='night'] .site-moon {
+  transform: none;
+  opacity: 1;
+}
+
+/* Titre en lettres de bois */
+.site-header {
+  position: relative;
+  z-index: 1;
+  padding: 28px 24px 0;
+  text-align: center;
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(46px, min(8vw, 11vh), 96px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #e5484d;
+  text-shadow:
+    0 3px 0 #f6ead4,
+    0 7px 0 #c49a6c,
+    0 12px 14px #2a273333;
+}
+
+.site-tagline {
+  margin: 12px 0 0;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  color: var(--site-soft);
+}
+
+/* Image principale en calques (addendum 0.5 C2, C3) : décor dans le cadre blanc,
+ * train qui jaillit devant et déborde vers le bas, objets chamboulés autour. */
+.site-hero {
+  position: relative;
+  z-index: 1;
+  width: var(--hero-w);
+  aspect-ratio: 16 / 9;
+  margin: 40px auto 0;
+  user-select: none;
+}
+
+.site-hero-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+  border: 14px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0 14px 30px #2a273340;
+}
+
+.site-hero-day,
+.site-hero-night {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--site-swap) ease-in-out;
+}
+
+.site-hero-night,
+.site[data-sky='night'] .site-hero-day {
+  opacity: 0;
+}
+
+.site[data-sky='night'] .site-hero-night {
+  opacity: 1;
+}
+
+/* Train : posé sur la voie du décor, déborde devant la bordure basse vers le spectateur. */
+.site-hero-train {
+  position: absolute;
+  left: 14%;
+  top: 4%;
+  z-index: 3;
+  width: 68%;
+  pointer-events: none;
+  transform-origin: 45% 75%;
+  animation: site-train-rush 3.2s ease-in-out infinite;
+  transition: filter var(--site-swap) ease-in-out;
+  filter: drop-shadow(0 16px 18px #2a27334a);
+}
+
+.site-hero-train img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Phare avant et lueur douce des fenêtres du train, allumés la nuit (C3). */
+.site-hero-headlight,
+.site-hero-cab-glow {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--site-swap) ease-in-out;
+}
+
+.site-hero-headlight {
+  left: -13%;
+  top: 63%;
+  width: 52%;
+  height: 52%;
+  background: radial-gradient(
+    circle at 52% 45%,
+    #fffce6 0%,
+    #ffe37a 11%,
+    #ffd1526e 23%,
+    #ffc8401e 36%,
+    transparent 48%
+  );
+  mix-blend-mode: screen;
+}
+
+.site-hero-cab-glow {
+  left: 53%;
+  top: 30%;
+  width: 30%;
+  height: 22%;
+  background: radial-gradient(ellipse at center, #ffe285c0 0%, #ffc85a48 34%, transparent 62%);
+  mix-blend-mode: screen;
+}
+
+.site[data-sky='night'] .site-hero-train {
+  filter: brightness(0.84) saturate(0.95) drop-shadow(0 18px 22px #10193d75);
+}
+
+.site[data-sky='night'] .site-hero-headlight,
+.site[data-sky='night'] .site-hero-cab-glow {
+  opacity: 1;
+}
+
+/* Objets chamboulés autour du train (certains hors du cadre blanc). */
+.site-hero-prop {
+  position: absolute;
+  z-index: 4;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px #2a273338);
+  transition: filter var(--site-swap) ease-in-out;
+}
+
+.site[data-sky='night'] .site-hero-prop {
+  filter: brightness(0.85) saturate(0.94) drop-shadow(0 10px 14px #10193d66);
+}
+
+.site-hero-vache {
+  left: -7%;
+  top: 19%;
+  width: 21%;
+  animation: site-float-a 4.4s ease-in-out infinite;
+}
+
+.site-hero-mouton-2 {
+  right: -7%;
+  top: 35%;
+  width: 17.5%;
+  animation: site-float-b 4.8s ease-in-out -1.1s infinite;
+}
+
+.site-hero-mouton-1 {
+  right: 6%;
+  bottom: -9%;
+  width: 15.5%;
+  animation: site-float-a 4.2s ease-in-out -2.2s infinite;
+}
+
+.site-hero-ballon-rouge {
+  left: 2%;
+  top: -8%;
+  width: 8.6%;
+  animation: site-balloon 5.2s ease-in-out infinite;
+}
+
+.site-hero-ballon-jaune {
+  left: 30%;
+  top: -7.5%;
+  width: 8.2%;
+  animation: site-balloon 5.6s ease-in-out -1.9s infinite;
+}
+
+.site-hero-ballon-bleu {
+  right: -5.5%;
+  top: 5%;
+  width: 8.2%;
+  animation: site-balloon 4.9s ease-in-out -3.1s infinite;
+}
+
+.site-hero-chiffre-1 {
+  left: -4.5%;
+  top: 62%;
+  width: 7.4%;
+  animation: site-float-b 3.9s ease-in-out -0.6s infinite;
+}
+
+/* Addendum 0.8.1 : le 2 et le A échangent leurs places (le 2 sous le titre faisait croire à un
+   « Tchou-Doudou 2 »). */
+.site-hero-chiffre-2 {
+  left: 16%;
+  top: 6%;
+  z-index: 2;
+  width: 7.6%;
+  animation: site-float-a 4.6s ease-in-out -1.5s infinite;
+}
+
+.site-hero-chiffre-3 {
+  right: 17%;
+  top: 58%;
+  width: 7.4%;
+  animation: site-float-b 4.1s ease-in-out -2.7s infinite;
+}
+
+.site-hero-lettre-A {
+  left: 61%;
+  top: -6.5%;
+  width: 8%;
+  animation: site-float-b 4.5s ease-in-out -0.9s infinite;
+}
+
+.site-hero-lettre-B {
+  right: -3.5%;
+  top: 68%;
+  width: 7.6%;
+  animation: site-float-a 4.3s ease-in-out -1.8s infinite;
+}
+
+.site-hero-lettre-C {
+  left: 11%;
+  top: 48%;
+  z-index: 2;
+  width: 7%;
+  animation: site-float-a 5.1s ease-in-out -3.4s infinite;
+}
+
+@keyframes site-train-rush {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-5px, 6px, 0) scale(1.018) rotate(-0.6deg);
+  }
+}
+
+@keyframes site-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) rotate(3deg);
+  }
+}
+
+@keyframes site-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(3px, -8px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes site-balloon {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(2px, -11px, 0) rotate(2.5deg);
+  }
+}
+
+/* Lancement : prénom et Jouer, sous le débordement du train (marge proportionnelle au héros). */
+.site-launch {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px 20px;
+  margin: calc(var(--hero-w) * 0.09 + 18px) auto 0;
+  padding: 0 24px;
+}
+
+.site-name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--site-soft);
+}
+
+.site-name input {
+  width: 15ch;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 22px;
+  color: #2a2733;
+  background: #fff;
+  border: 3px solid #c49a6c;
+  border-radius: 16px;
+}
+
+.site-name input:focus-visible {
+  outline: 4px solid #3e8ede;
+  outline-offset: 2px;
+}
+
+.site-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 40px 10px 12px;
+  font: inherit;
+  font-size: 34px;
+  font-weight: 700;
+  color: #fff;
+  background: #46a758;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 #2f7a3e;
+  cursor: pointer;
+}
+
+.site-play-a {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  font-size: 28px;
+  color: #46a758;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.site-play:hover,
+.site-play:focus-visible {
+  background: #3e9750;
+}
+
+.site-play:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+.site-play:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #2f7a3e;
+}
+
+.site-advice,
+.site-name-tip {
+  max-width: 60ch;
+  margin: 16px auto 0;
+  padding: 0 24px;
+  font-size: 16px;
+  text-align: center;
+  color: var(--site-soft);
+}
+
+/* Conseil sur le prénom (addendum 0.9 §3.3) : sur tous les écrans, contre le champ. */
+.site-name-tip {
+  margin-top: 12px;
+}
+
+/* Tablette ou téléphone (addendum 0.8 D) : conseils au parent sur une planche crème, à la place
+   du conseil pour ordinateur ; les commandes au doigt remplacent le clavier. Même détection que
+   le jeu (`InputMode`). */
+.site-touch,
+.site-board .site-col-touch {
+  display: none;
+}
+
+@media (pointer: coarse) and (hover: none) {
+  .site-advice,
+  .site-board .site-col-keys {
+    display: none;
+  }
+  .site-touch {
+    display: block;
+  }
+  .site-board .site-col-touch {
+    display: table-cell;
+  }
+}
+
+.site-touch {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(900px, calc(100% - 32px));
+  margin: 40px auto 0;
+  padding: 28px 36px 32px;
+  color: #2a2733;
+  background: #f6ead4;
+  border-radius: 28px;
+  box-shadow:
+    0 8px 0 #c49a6c,
+    0 18px 30px #2a273333;
+}
+
+.site .site-touch h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3vw, 32px);
+}
+
+.site-touch .site-touch-lead {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #6b6577;
+}
+
+.site-touch ul {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-touch li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding-top: 22px;
+  border-top: 2px solid #e8d8bc;
+}
+
+.site-tip-art {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px #2a273326;
+}
+
+.site-touch h3 {
+  margin: 2px 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.site-touch p {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.site-touch .site-os {
+  margin-top: 8px;
+}
+
+.site-os b {
+  font-weight: 600;
+  color: #8b5a2b;
+}
+
+.site-glyph {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
+
+/* Le jeu : quatre points, illustrés par des autocollants de l'album */
+.site-idea {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 80px auto 0;
+  padding: 0 32px;
+}
+
+.site-idea ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-idea li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.site-sticker,
+.site-pad {
+  width: 112px;
+  height: 112px;
+}
+
+.site-idea li:nth-child(odd) > :first-child {
+  transform: rotate(-5deg);
+}
+
+.site-idea li:nth-child(even) > :first-child {
+  transform: rotate(4deg);
+}
+
+.site-idea h3 {
+  margin: 6px 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.site-idea p {
+  max-width: 38ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--site-soft);
+}
+
+/* Les quatre boutons, en losange, comme sur la manette */
+.site-pad {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  box-sizing: border-box;
+  padding: 10px;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 4px 10px #2a273326;
+}
+
+.site-pad span {
+  display: grid;
+  place-items: center;
+  margin: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 50%;
+}
+
+.site-pad .site-btn-Y {
+  grid-area: 1 / 2;
+}
+.site-pad .site-btn-X {
+  grid-area: 2 / 1;
+}
+.site-pad .site-btn-B {
+  grid-area: 2 / 3;
+}
+.site-pad .site-btn-A {
+  grid-area: 3 / 2;
+}
+
+/* Boutons de la manette (couleurs du HUD, `buttonGlyphs`) */
+.site-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  vertical-align: middle;
+  border-radius: 50%;
+}
+
+.site-btn-A {
+  background: #46a758;
+}
+.site-btn-B {
+  background: #e5484d;
+}
+.site-btn-X {
+  background: #3e8ede;
+}
+.site-btn-Y {
+  background: #ffc53d;
+}
+
+/* Petits boutons blancs de l'écran (phares, dépôt), et l'icône dans un bouton */
+.site-btn-white {
+  font-size: 17px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #e3d4bb;
+}
+
+.site-emoji {
+  font-size: 1.3em;
+  white-space: nowrap;
+}
+
+.site-btn .site-glyph {
+  width: 20px;
+  height: 20px;
+  vertical-align: 0;
+}
+
+.site-btn-named {
+  padding: 0 10px;
+  font-size: 15px;
+  background: #7c7a87;
+  border-radius: 10px;
+}
+
+/* Collines : le ciel passe à l'herbe */
+.site-hills {
+  display: block;
+  width: 100%;
+  height: 220px;
+  margin-top: 24px;
+}
+
+.site-hill-far {
+  fill: var(--site-hill-far);
+}
+
+.site-hill-near {
+  fill: var(--site-hill);
+}
+
+.site-ground {
+  margin-top: -2px;
+  padding-bottom: 40px;
+  background: var(--site-hill);
+}
+
+/* Les commandes, sur une planche crème */
+.site-controls {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.site-controls h2,
+.site-credits,
+.site-footer {
+  color: var(--site-on-ground);
+}
+
+.site-board {
+  padding: 28px 36px 32px;
+  color: #2a2733;
+  background: #f6ead4;
+  border-radius: 28px;
+  box-shadow:
+    0 8px 0 #c49a6c,
+    0 18px 30px #2a273333;
+}
+
+.site-board table {
+  width: 100%;
+  font-size: 18px;
+  border-collapse: collapse;
+}
+
+.site-board th {
+  padding: 0 12px 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  color: #8b5a2b;
+}
+
+.site-board td {
+  padding: 9px 12px 9px 0;
+  vertical-align: middle;
+  border-top: 2px solid #e8d8bc;
+}
+
+.site-board td:first-child {
+  width: 46%;
+}
+
+.site-board .site-group td {
+  padding-top: 26px;
+  font-size: 20px;
+  font-weight: 600;
+  border-top: 0;
+}
+
+.site-note {
+  display: block;
+  font-size: 15px;
+  color: #6b6577;
+}
+
+.site-nowrap {
+  white-space: nowrap;
+}
+
+.site-note-inline {
+  font-size: 15px;
+  color: #6b6577;
+}
+
+/* Crédits (repliés) et pied de page */
+.site-credits {
+  max-width: 1040px;
+  margin: 48px auto 0;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.site-credits summary {
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-credits ul {
+  max-width: 70ch;
+  margin: 14px 0 0;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Dons (addendum 0.9.1) : sous les crédits, discret, le bouton comme « Jouer » en petit. */
+.site-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+  max-width: 1040px;
+  margin: 40px auto 0;
+  padding: 0 32px;
+  box-sizing: border-box;
+  color: var(--site-on-ground);
+  text-align: center;
+}
+
+.site-support p {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.site-support .site-note {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.site-support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 26px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2a2733;
+  text-decoration: none;
+  background: #ffc53d;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #c9921a;
+}
+
+.site-support-link:hover,
+.site-support-link:focus-visible {
+  background: #f5b621;
+}
+
+.site-support-link:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+.site-support-link:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #c9921a;
+}
+
+.site-footer {
+  padding: 48px 24px 8px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Téléphone */
+@media (max-width: 760px) {
+  .site {
+    --hero-w: calc(100vw - 36px);
+  }
+  .site-top {
+    inset: 12px 12px auto;
+  }
+  .site-sky {
+    width: 56px;
+    height: 56px;
+  }
+  .site-header {
+    padding-top: 70px;
+  }
+  .site-hero {
+    margin-top: 28px;
+  }
+  .site-hero-frame {
+    border-width: 8px;
+    border-radius: 20px;
+  }
+  /* Sur téléphone, réduire le débordement pour garder chaque sujet dans l'écran (C3). */
+  .site-hero-train {
+    left: 16%;
+    top: 7%;
+    width: 63%;
+  }
+  .site-hero-vache {
+    left: -2.5%;
+    width: 19%;
+  }
+  .site-hero-mouton-2 {
+    right: -2.5%;
+    width: 16%;
+  }
+  .site-hero-mouton-1 {
+    right: 4%;
+    bottom: -6%;
+    width: 14%;
+  }
+  .site-hero-ballon-rouge {
+    top: -6%;
+  }
+  .site-hero-ballon-jaune {
+    top: -6%;
+  }
+  .site-hero-ballon-bleu {
+    right: -2%;
+  }
+  .site-hero-chiffre-1 {
+    left: -2%;
+  }
+  .site-hero-lettre-B {
+    right: -2%;
+  }
+  .site-launch {
+    margin-top: 34px;
+  }
+  .site-idea ul {
+    grid-template-columns: 1fr;
+  }
+  .site-idea li {
+    grid-template-columns: 84px 1fr;
+  }
+  .site-sticker,
+  .site-pad {
+    width: 84px;
+    height: 84px;
+  }
+  .site-board,
+  .site-touch {
+    padding: 20px 18px;
+  }
+  .site-touch li {
+    grid-template-columns: 56px 1fr;
+    gap: 14px;
+  }
+  .site-tip-art {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+  .site-board table,
+  .site-board tbody,
+  .site-board td {
+    display: block;
+  }
+  .site-board thead {
+    display: none;
+  }
+  .site-board tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    padding: 10px 0;
+    border-top: 2px solid #e8d8bc;
+  }
+  .site-board td {
+    width: auto !important;
+    padding: 0;
+    border: 0;
+  }
+  .site-board td:first-child {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+  .site-board .site-group {
+    display: block;
+    border: 0;
+  }
+}
+
+/* Mouvement réduit (addendum 0.5 B3, C2) : la bascule se fait d'un coup, le héros reste fixe. */
+@media (prefers-reduced-motion: reduce) {
+  .site {
+    --site-swap: 0s;
+  }
+  .site-hero-train,
+  .site-hero-prop {
+    animation: none;
+  }
+}

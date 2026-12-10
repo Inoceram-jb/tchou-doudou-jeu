@@ -1,0 +1,66 @@
+/*
+ * Photo-souvenir (addendum 0.2 §8) : flash blanc, puis la photo encadrée qui file vers la
+ * pastille 📷 du copilote. Sous le menu parent (z-index 20), au-dessus du HUD.
+ */
+.photo-flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.photo-flash.on {
+  animation: photo-flash 0.5s ease-out;
+}
+
+.photo-thumb {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(56vw, 90vh);
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 1.2vmin 3vmin rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  z-index: 11;
+  transform: translate(-50%, -50%);
+  animation: photo-fly 1.6s cubic-bezier(0.55, 0, 0.75, 0.4) forwards;
+}
+
+@keyframes photo-flash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Elle apparaît, reste un instant (l'enfant la voit), puis rapetisse vers le coin. */
+@keyframes photo-fly {
+  0% {
+    transform: translate(-50%, -50%) scale(0.9) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    transform: translate(-50%, -50%) scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1) rotate(-2deg);
+  }
+  100% {
+    transform: translate(calc(-50% + var(--to-x, 40vw)), calc(-50% + var(--to-y, -40vh)))
+      scale(0.06) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-flash.on {
+    animation-duration: 0.25s;
+  }
+  .photo-thumb {
+    animation: none;
+  }
+}

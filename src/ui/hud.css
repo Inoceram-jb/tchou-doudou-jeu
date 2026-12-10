@@ -1,0 +1,797 @@
+/* HUD enfant : gros éléments ronds, couleurs des boutons, aucune phrase (GDD §2, §9). */
+.hud {
+  --a: #46a758;
+  --b: #e5484d;
+  --x: #3e8ede;
+  --y: #ffc53d;
+  /* Boutons, par position (bas, droite, gauche, haut) : posés par `Hud.setPadFamily`
+     d'après la manette de J1 (`buttonGlyphs.ts`) ; --a… restent la palette du HUD. */
+  --pad-a: var(--a);
+  --pad-b: var(--b);
+  --pad-x: var(--x);
+  --pad-y: var(--y);
+  --pad-a-ink: var(--a);
+  --pad-b-ink: var(--b);
+  --pad-x-ink: var(--x);
+  --pad-y-ink: #d99a00;
+  --cream: #fff8ec;
+  --ink: #2a2733;
+  --u: min(1vmin, 1.6vh);
+  position: absolute;
+  inset: 0;
+  font-family: Fredoka, 'Baloo 2', system-ui, sans-serif;
+  user-select: none;
+}
+
+.emoji {
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  line-height: 1;
+}
+
+.pastille {
+  --c: var(--a);
+  --s: calc(var(--u) * 8);
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  border: calc(var(--u) * 0.5) solid #fff;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--c) 65%, #fff) 0%,
+    var(--c) 55%
+  );
+  box-shadow:
+    0 calc(var(--u) * 0.6) 0 color-mix(in srgb, var(--c) 70%, #000),
+    0 calc(var(--u) * 1.2) calc(var(--u) * 2.4) rgb(0 0 0 / 0.22);
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(var(--s) * 0.5);
+  text-shadow: 0 calc(var(--u) * 0.3) 0 rgb(0 0 0 / 0.18);
+}
+.pastille-a {
+  --c: var(--pad-a);
+}
+.pastille-b {
+  --c: var(--pad-b);
+}
+.pastille-x {
+  --c: var(--pad-x);
+}
+.pastille-y {
+  --c: var(--pad-y);
+}
+/* Symboles dessinés (✕ ○ □ △, losange de position, flèches du clavier). */
+.pastille svg {
+  width: 60%;
+  height: 60%;
+  filter: drop-shadow(0 calc(var(--u) * 0.3) 0 rgb(0 0 0 / 0.18));
+}
+
+/* Clavier (J1 sans manette) : des touches crème, le symbole en sombre. */
+.hud[data-pad='keyboard'] .pastille {
+  border-radius: calc(var(--s) * 0.24);
+  color: var(--ink);
+  text-shadow: none;
+}
+.hud[data-pad='keyboard'] .pastille svg {
+  filter: none;
+}
+.hud[data-pad='keyboard'] .pastille.wide {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--s) + var(--u));
+}
+
+/* ——— Démarrage : un gros A qui respire, sous la loco ——— */
+.hud-start {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 2);
+  translate: -50% -50%;
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 0.5s ease,
+    scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.show-start .hud-start {
+  opacity: 1;
+  scale: 1;
+}
+.hud-start-a {
+  --s: calc(var(--u) * 20);
+  animation: breathe 1.4s ease-in-out infinite;
+}
+/* Une touche carrée pèse plus qu'un rond de même largeur (retour de test, C1). */
+.hud[data-pad='keyboard'] .hud-start-a {
+  --s: calc(var(--u) * 16);
+}
+
+/* ——— Crans de vitesse (bas gauche) ——— */
+.hud-notches {
+  position: absolute;
+  left: calc(var(--u) * 3);
+  bottom: calc(var(--u) * 3);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.8);
+  border-radius: calc(var(--u) * 6);
+  background: var(--cream);
+  box-shadow:
+    0 calc(var(--u) * 0.6) 0 #e4cfa8,
+    0 calc(var(--u) * 1.2) calc(var(--u) * 2.4) rgb(0 0 0 / 0.18);
+}
+.notch {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 7);
+  height: calc(var(--u) * 7);
+  border-radius: 50%;
+  font-size: calc(var(--u) * 4.4);
+  opacity: 0.32;
+  filter: grayscale(0.8);
+  scale: 0.85;
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.25s ease;
+}
+.notch svg {
+  width: 60%;
+  height: 60%;
+  fill: var(--ink);
+}
+.notch.active {
+  opacity: 1;
+  filter: none;
+  scale: 1.15;
+  background: color-mix(in srgb, var(--a) 30%, #fff);
+}
+.reversing .notch.active {
+  background: color-mix(in srgb, #f76b15 35%, #fff);
+}
+.reversing .notch.active svg {
+  fill: #f76b15;
+}
+
+/* ——— Rappel des boutons (bas droite), disposés comme sur la manette ——— */
+.hud-buttons {
+  position: absolute;
+  right: calc(var(--u) * 3);
+  bottom: calc(var(--u) * 3);
+  display: grid;
+  grid-template-areas:
+    '. y .'
+    'x . b'
+    '. a .';
+  gap: calc(var(--u) * 0.6);
+  opacity: 0;
+  translate: 0 calc(var(--u) * 2);
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s ease;
+}
+.show-reminders .hud-buttons,
+.hud-buttons:has(.hint) {
+  opacity: 1;
+  translate: 0 0;
+}
+/* Clavier : toujours affiché, disposé comme les touches : C au-dessus de la
+   barre d'espace (deux touches de large), ↑ au-dessus de ↓ à droite. Touches plus petites et
+   plus espacées que les pastilles : l'icône de l'action se centre sur le coin, dans l'espace
+   entre les touches, au lieu de mordre la touche (retour de test, C1). */
+.hud[data-pad='keyboard'] .hud-buttons {
+  grid-template-areas:
+    '. y a'
+    'x x b';
+  grid-template-columns: repeat(3, calc(var(--u) * 7.5));
+  gap: calc(var(--u) * 2.2);
+  opacity: 1;
+  translate: 0 0;
+}
+.hud[data-pad='keyboard'] .hud-buttons .pastille {
+  --s: calc(var(--u) * 6.5);
+}
+.hud[data-pad='keyboard'] .hud-icon {
+  right: calc(var(--u) * -2.1);
+  bottom: calc(var(--u) * -2.1);
+}
+.hud-button {
+  position: relative;
+}
+.hud-button-y {
+  grid-area: y;
+}
+.hud-button-x {
+  grid-area: x;
+}
+.hud-button-b {
+  grid-area: b;
+}
+.hud-button-a {
+  grid-area: a;
+}
+.hud-icon {
+  position: absolute;
+  right: calc(var(--u) * -1.2);
+  bottom: calc(var(--u) * -1);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 4.2);
+  height: calc(var(--u) * 4.2);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 0.4) calc(var(--u) * 1) rgb(0 0 0 / 0.2);
+}
+.hud-icon svg {
+  width: 68%;
+  height: 68%;
+  fill: var(--ink);
+}
+.hud-button-a .hud-icon svg {
+  fill: var(--pad-a-ink);
+}
+.hud-button-b .hud-icon svg {
+  fill: var(--pad-b-ink);
+}
+.hud-button-x .hud-icon svg {
+  fill: var(--pad-x-ink);
+}
+.hud-button-y .hud-icon svg {
+  fill: var(--pad-y-ink);
+}
+.hud-button-a.hint .pastille,
+.hud-button-b.hint .pastille {
+  animation: breathe 0.7s ease-in-out infinite;
+}
+
+/* ——— Album de lettres (haut gauche, GDD §9) : grises, puis de couleur une fois trouvées ——— */
+.hud-album {
+  position: absolute;
+  left: calc(var(--u) * 3);
+  top: calc(var(--u) * 3);
+  display: grid;
+  gap: calc(var(--u) * 1.2);
+  pointer-events: none;
+}
+.album-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 0.8);
+  max-width: calc(var(--u) * 64);
+}
+.album-row:empty {
+  display: none;
+}
+.album-slot {
+  --slot: var(--a);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 7);
+  height: calc(var(--u) * 7);
+  border-radius: calc(var(--u) * 1.6);
+  background: rgb(255 255 255 / 0.55);
+  color: rgb(42 39 51 / 0.32);
+  font-size: calc(var(--u) * 5);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.4) rgb(255 255 255 / 0.7);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.album-slot.filled:not(.awaiting) {
+  background: var(--slot);
+  color: #fff;
+  text-shadow: 0 calc(var(--u) * 0.3) 0 rgb(0 0 0 / 0.2);
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 0.4) #fff,
+    0 calc(var(--u) * 0.5) 0 color-mix(in srgb, var(--slot) 70%, #000);
+}
+.album-slot.landed {
+  animation: slot-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* L'album du reste de l'alphabet, plus petit, sous le prénom complet. */
+.album-rest .album-slot {
+  width: calc(var(--u) * 4.4);
+  height: calc(var(--u) * 4.4);
+  border-radius: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 3.2);
+}
+.album-fly {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--b);
+  font-size: calc(var(--u) * 9);
+  font-weight: 700;
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.25);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@keyframes slot-pop {
+  0% {
+    scale: 1.6;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.in-depot .hud-album {
+  display: none;
+}
+
+/* ——— Bulle d'aiguillage (haut centre) : deux grosses flèches colorées ——— */
+.hud-junction {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 4);
+  display: flex;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 10);
+  background: var(--cream);
+  box-shadow:
+    0 calc(var(--u) * 0.6) 0 #e4cfa8,
+    0 calc(var(--u) * 1.2) calc(var(--u) * 2.4) rgb(0 0 0 / 0.18);
+  translate: -50% calc(var(--u) * -4);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.show-junction .hud-junction {
+  opacity: 1;
+  translate: -50% 0;
+}
+.junction-arrow {
+  --branch: var(--a);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 13);
+  height: calc(var(--u) * 13);
+  border-radius: 50%;
+  border: calc(var(--u) * 0.6) solid #fff;
+  background: var(--branch);
+  box-shadow: 0 calc(var(--u) * 0.6) 0 color-mix(in srgb, var(--branch) 70%, #000);
+  opacity: 0.55;
+  scale: 0.85;
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.junction-arrow svg {
+  width: 62%;
+  height: 62%;
+  fill: #fff;
+}
+.junction-icon {
+  position: absolute;
+  bottom: calc(var(--u) * -1.4);
+  right: calc(var(--u) * -1.4);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 5.6);
+  height: calc(var(--u) * 5.6);
+  border-radius: 50%;
+  background: #fff;
+  font-size: calc(var(--u) * 3.4);
+  box-shadow: 0 calc(var(--u) * 0.4) calc(var(--u) * 1) rgb(0 0 0 / 0.2);
+}
+.junction-arrow.selected {
+  opacity: 1;
+  scale: 1.2;
+  animation: breathe 0.9s ease-in-out infinite;
+}
+.junction-locked .junction-arrow:not(.selected) {
+  opacity: 0;
+  scale: 0.5;
+}
+.junction-locked .junction-arrow.selected {
+  animation: none;
+}
+/* Petite main d'aide : le copilote a choisi cette branche (GDD §11). */
+.junction-help {
+  position: absolute;
+  bottom: calc(var(--u) * -4.6);
+  left: 32%;
+  translate: -50% 0;
+  font-size: calc(var(--u) * 5);
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.help-left .junction-arrow[data-side='left'] .junction-help,
+.help-right .junction-arrow[data-side='right'] .junction-help {
+  opacity: 1;
+  scale: 1;
+  animation: help-tap 0.7s ease-in-out infinite;
+}
+@keyframes help-tap {
+  50% {
+    translate: -50% calc(var(--u) * -1.2);
+  }
+}
+
+/* ——— Manette perdue : icône qui pulse (haut centre) ——— */
+.hud-pad-lost {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 4);
+  translate: -50% 0;
+  /* L'emoji 🎮 (Segoe UI Emoji) dessine bas dans sa boîte (de 0,27 à 1,03 em) : plus de marge
+     en bas qu'en haut pour le centrer dans la pastille. */
+  padding: 0.07em 0.18em 0.37em;
+  border-radius: calc(var(--u) * 3);
+  background: var(--cream);
+  font-size: calc(var(--u) * 9);
+  box-shadow: 0 calc(var(--u) * 1.2) calc(var(--u) * 2.4) rgb(0 0 0 / 0.2);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.pad-lost .hud-pad-lost {
+  opacity: 1;
+  animation: breathe 1s ease-in-out infinite;
+}
+
+/* ——— Son bloqué par le navigateur : bouton pour le parent (haut droite) ——— */
+/* Au-dessus du disque du minuteur tant que le son est coupé (C1) : même place,
+   même boîte (9u plus la bordure), pour le cacher tout entier. */
+.hud-sound {
+  position: absolute;
+  z-index: 1;
+  box-sizing: content-box;
+  right: calc(var(--u) * 3);
+  top: calc(var(--u) * 3);
+  display: none;
+  place-items: center;
+  width: calc(var(--u) * 9);
+  height: calc(var(--u) * 9);
+  padding: 0;
+  border: calc(var(--u) * 0.5) solid #fff;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--b);
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) rgb(0 0 0 / 0.2);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+.hud-sound svg {
+  width: 62%;
+  height: 62%;
+  fill: var(--ink);
+}
+.sound-locked .hud-sound {
+  display: grid;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud * {
+    animation-duration: 3s !important;
+  }
+}
+
+/* Icône de la vue active (Y), 1,5 s au centre-haut. */
+.hud-camera {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 17);
+  height: calc(var(--u) * 17);
+  border-radius: 50%;
+  border: calc(var(--u) * 0.8) solid #fff;
+  background: var(--y);
+  font-size: calc(var(--u) * 9);
+  box-shadow:
+    0 calc(var(--u) * 0.8) 0 rgb(0 0 0 / 0.15),
+    0 calc(var(--u) * 1.6) calc(var(--u) * 3) rgb(0 0 0 / 0.2);
+  translate: -50% -50%;
+  scale: 0.6;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.show-camera .hud-camera {
+  opacity: 1;
+  scale: 1;
+}
+/* Latérale gauche (addendum 0.2 CAM4) : les yeux de la latérale droite, en miroir. */
+.hud-camera[data-mode='dioramaLeft'] {
+  transform: scaleX(-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-camera {
+    transition: opacity 0.25s ease;
+    scale: 1;
+  }
+}
+
+/* Grand chiffre du comptage des wagons au dépôt. */
+.hud-count {
+  --count: var(--a);
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  border-radius: 50%;
+  border: calc(var(--u) * 1.2) solid #fff;
+  background: var(--count);
+  color: #fff;
+  font-size: calc(var(--u) * 17);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 calc(var(--u) * 0.5) 0 rgb(0 0 0 / 0.25);
+  box-shadow:
+    0 calc(var(--u) * 1) 0 rgb(0 0 0 / 0.15),
+    0 calc(var(--u) * 2) calc(var(--u) * 4) rgb(0 0 0 / 0.25);
+  translate: -50% -50%;
+  scale: 0.4;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.show-count .hud-count {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Au dépôt, le gros A pulse en bas, sous la plaque tournante (la loco reste visible). */
+.in-depot .hud-start {
+  top: auto;
+  bottom: calc(var(--u) * 4);
+  translate: -50% 0;
+}
+
+/* Au dépôt, pas de crans de vitesse ; rappels des boutons toujours visibles. */
+.in-depot .hud-notches {
+  display: none;
+}
+.in-depot .hud-buttons {
+  opacity: 1;
+}
+
+/* Y au dépôt : le train s'en va (pas l'appareil photo des vues). */
+.hud-button-y .hud-icon .hud-go {
+  display: none;
+}
+.in-depot .hud-button-y .hud-icon svg {
+  display: none;
+}
+.in-depot .hud-button-y .hud-icon .hud-go {
+  display: block;
+  width: 82%;
+  height: 82%;
+}
+
+/* Album d'autocollants (0.3 D) : au dépôt, la touche Menu et un livre, en haut à droite sous
+   le haut-parleur (Menu est en haut de la manette). Album ouvert : B et Y referment (le
+   panneau stop), A, X, le gros A et le chapeau s'effacent. */
+.hud-album-key {
+  position: absolute;
+  right: calc(var(--u) * 4);
+  top: calc(var(--u) * 15);
+  display: none;
+}
+.in-depot .hud-album-key {
+  display: block;
+}
+.pastille-menu {
+  --c: #7c7a87;
+}
+.hud-album-key .hud-icon {
+  width: calc(var(--u) * 5.4);
+  height: calc(var(--u) * 5.4);
+  right: calc(var(--u) * -2);
+  bottom: calc(var(--u) * -1.6);
+}
+.hud-album-key .hud-icon svg {
+  fill: #8e4ec6;
+}
+.hud-close {
+  display: none;
+}
+.album-open .hud-button-a,
+.album-open .hud-button-x,
+.album-open .hud-start,
+.album-open .hud-hat {
+  visibility: hidden;
+}
+.album-open .hud-button-y .hud-icon .hud-go {
+  display: none;
+}
+.album-open .hud-button-y .hud-close {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.album-open .hud-button-y .hud-close svg {
+  display: block;
+}
+
+/* X : le canard, si c'est lui qu'on entendra ; au dépôt, il invite à essayer. */
+.hud-duck {
+  display: none;
+  font-size: calc(var(--u) * 3.2);
+  line-height: 1;
+}
+.whistle-duck .hud-button-x .hud-icon {
+  background: #fff0c2;
+}
+.whistle-duck .hud-button-x .hud-icon svg {
+  display: none;
+}
+.whistle-duck .hud-button-x .hud-duck {
+  display: block;
+}
+.in-depot.whistle-duck .hud-button-x .pastille {
+  animation: breathe 1.1s ease-in-out infinite;
+}
+
+/* Chapeaux débloqués, étape loco : la croix ↑/↓, à gauche des boutons comme sur la manette. */
+.hud-hat {
+  position: absolute;
+  right: calc(var(--u) * 34.5);
+  bottom: calc(var(--u) * 12);
+  display: none;
+}
+.show-hat .hud-hat {
+  display: block;
+}
+.hud-dpad {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  border-radius: 50%;
+  border: calc(var(--u) * 0.5) solid #fff;
+  background: var(--cream);
+  box-shadow:
+    0 calc(var(--u) * 0.6) 0 #e4cfa8,
+    0 calc(var(--u) * 1.2) calc(var(--u) * 2.4) rgb(0 0 0 / 0.22);
+}
+.hud-dpad svg {
+  width: 82%;
+  height: 82%;
+}
+/* Clavier : la touche H, à la taille des touches du panneau. */
+.hud[data-pad='keyboard'] .hud-dpad {
+  width: calc(var(--u) * 6.5);
+  height: calc(var(--u) * 6.5);
+  border-radius: 24%;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: calc(var(--u) * 4);
+}
+.invite-hat .hud-dpad {
+  animation: breathe 1.1s ease-in-out infinite;
+}
+.hud-hat .hud-icon {
+  font-size: calc(var(--u) * 3);
+}
+
+/* Fondu crème entre le dépôt et la voie. */
+.hud-fade {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.faded .hud-fade {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-count {
+    transition: opacity 0.2s ease;
+    scale: 1;
+  }
+}
+
+/* Nombre de wagons du train (GDD §9), haut droite, sous le haut-parleur. */
+.hud-wagons {
+  position: absolute;
+  right: calc(var(--u) * 3);
+  top: calc(var(--u) * 15);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1);
+  padding: calc(var(--u) * 1) calc(var(--u) * 2.4);
+  border-radius: calc(var(--u) * 10);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: calc(var(--u) * 5);
+  font-weight: 700;
+  box-shadow: 0 calc(var(--u) * 0.6) 0 #e4cfa8;
+}
+.hud-wagons .emoji {
+  font-size: calc(var(--u) * 5.5);
+}
+.in-depot .hud-wagons {
+  display: none;
+}
+
+/* Compteur de FPS (menu parent) : discret, en haut au milieu. */
+.fps-badge {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgb(42 39 51 / 0.55);
+  color: #fff;
+  font:
+    600 13px/1.3 Fredoka,
+    'Baloo 2',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.fps-badge[hidden] {
+  display: none;
+}
+
+/* Fin de session (GDD §10.3) : voile bleu nuit très doux, le gros A pulse pour rejouer. */
+.hud::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgb(30 36 80 / 0.15), rgb(20 24 60 / 0.6));
+  opacity: 0;
+  transition: opacity 2.5s ease;
+  pointer-events: none;
+}
+.hud.session-over::before {
+  opacity: 1;
+}
+.hud.session-over .hud-wagons,
+.hud.session-over .hud-album,
+.hud.session-over .hud-notches,
+.hud.session-over .hud-buttons {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+/* Écran calme : le A pour rejouer descend sous le train (le visage endormi reste visible). */
+.hud.session-over .hud-start {
+  top: auto;
+  bottom: calc(var(--u) * 4);
+  translate: -50% 0;
+}

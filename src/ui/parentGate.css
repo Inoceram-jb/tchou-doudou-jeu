@@ -1,0 +1,130 @@
+/* L'invite du parent (addendum 0.1.1 §P3) : la carte du menu parent, en plus petit. */
+.parent-card.gate-card {
+  width: min(440px, 100%);
+  grid-template-columns: none;
+  justify-items: center;
+  text-align: center;
+}
+.gate-question {
+  margin: 4px 0 0;
+  font-size: 40px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gate-input {
+  width: 4.2em;
+  font: inherit;
+  font-size: 36px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 10px;
+  border: 2px solid #d9c6a3;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+}
+.gate-input:focus {
+  outline: 3px solid #3e8ede;
+  outline-offset: 1px;
+  border-color: #3e8ede;
+}
+.gate-wheel {
+  display: none;
+  gap: 10px;
+}
+.gate-digit {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 80px;
+  border: 2px solid #d9c6a3;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 44px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Le chiffre choisi : bordé de bleu, avec ▲ et ▼ (la croix de la manette). */
+.gate-digit.active {
+  position: relative;
+  border-color: #3e8ede;
+  outline: 3px solid #3e8ede;
+}
+.gate-digit.active::before,
+.gate-digit.active::after {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 16px;
+  color: #3e8ede;
+}
+.gate-digit.active::before {
+  content: '▲';
+  top: -24px;
+}
+.gate-digit.active::after {
+  content: '▼';
+  bottom: -24px;
+}
+.parent-gate.by-pad .gate-wheel {
+  display: flex;
+  margin: 20px 0;
+}
+.parent-gate.by-pad .gate-input {
+  display: none;
+}
+/* Au doigt (addendum 0.8 C) : un pavé de chiffres à l'écran, sans le clavier du système (iOS
+   ne l'ouvre pas tout seul ; sur un téléphone en paysage, il cacherait l'addition). */
+.gate-keys {
+  display: none;
+  grid-template-columns: repeat(6, minmax(44px, 64px));
+  gap: 8px;
+}
+.parent-gate.by-touch .gate-keys {
+  display: grid;
+}
+.gate-keys button {
+  height: 52px;
+  font: inherit;
+  font-size: 26px;
+  font-weight: 600;
+  border: 2px solid #d9c6a3;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  touch-action: manipulation;
+}
+.gate-keys button:active {
+  background: #e8f1fb;
+  border-color: #3e8ede;
+}
+.parent-gate.waiting .gate-keys {
+  visibility: hidden;
+}
+/* Téléphone en paysage, au doigt : le pavé tient avec l'addition (sans titre ni aide). */
+@media (max-height: 500px) {
+  .parent-gate.by-touch .gate-card {
+    gap: 6px;
+  }
+  .parent-gate.by-touch .gate-card h2,
+  .parent-gate.by-touch .gate-card .parent-hint {
+    display: none;
+  }
+  .parent-gate.by-touch .gate-question {
+    font-size: 30px;
+  }
+}
+.gate-message {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 16px;
+  color: #b4232a;
+}
+.parent-gate.waiting .gate-question,
+.parent-gate.waiting .gate-input,
+.parent-gate.waiting .gate-wheel {
+  visibility: hidden;
+}
+.parent-gate.waiting .gate-message {
+  color: #5b5566;
+}

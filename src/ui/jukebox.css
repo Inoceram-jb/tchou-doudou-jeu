@@ -1,0 +1,122 @@
+/*
+ * Juke-box (addendum 0.6 §5 quinquies) : dernière page de l'album du dépôt. Quatre vignettes
+ * par rangée ; entendue en couleur, sinon silhouette grise (comme un autocollant pas gagné).
+ */
+.jukebox-grid {
+  display: grid;
+  grid-template-columns: repeat(4, calc(var(--u) * 14));
+  gap: calc(var(--u) * 1.4) calc(var(--u) * 4);
+  justify-content: center;
+}
+.jukebox-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 3);
+  transition:
+    scale 0.2s ease,
+    background-color 0.2s ease;
+}
+.jukebox-tile img {
+  width: 92%;
+  height: 92%;
+  filter: brightness(0);
+  opacity: 0.13;
+}
+.jukebox-tile.heard img {
+  filter: drop-shadow(0 calc(var(--u) * 0.5) calc(var(--u) * 0.7) rgb(60 45 30 / 0.3));
+  opacity: 1;
+}
+
+/* Soleil ou lune, en bas à droite de la vignette. */
+.jukebox-time {
+  position: absolute;
+  right: calc(var(--u) * -0.8);
+  bottom: calc(var(--u) * -0.4);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+  border-radius: 50%;
+  border: calc(var(--u) * 0.45) solid #fff;
+  box-shadow: 0 calc(var(--u) * 0.3) calc(var(--u) * 0.6) rgb(0 0 0 / 0.25);
+}
+.jukebox-time svg {
+  width: 72%;
+  height: 72%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jukebox-time[data-time='day'] {
+  background: #8fd3ff;
+}
+.jukebox-time[data-time='day'] svg {
+  fill: #ffc53d;
+  stroke: #ffc53d;
+  stroke-width: 2.2;
+}
+.jukebox-time[data-time='night'] {
+  background: #2f3a78;
+}
+.jukebox-time[data-time='night'] svg {
+  fill: #ffe7a3;
+  stroke: none;
+}
+.jukebox-tile:not(.heard) .jukebox-time {
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+
+/* La vignette désignée ressort, bordée de la couleur de la page. */
+.jukebox-tile.selected {
+  background: color-mix(in srgb, var(--page) 18%, #fff8ec);
+  box-shadow: 0 0 0 calc(var(--u) * 0.9) var(--page);
+  scale: 1.14;
+}
+
+/* Celle qui joue : une note qui danse au-dessus. */
+.jukebox-note {
+  position: absolute;
+  top: calc(var(--u) * -2.6);
+  left: calc(var(--u) * -1.6);
+  display: none;
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+  animation: note-dance 0.9s ease-in-out infinite;
+}
+.jukebox-tile.playing .jukebox-note {
+  display: block;
+}
+
+/* Note : onglet de la page et vignette qui joue. */
+.jukebox-note svg,
+.sticker-tab[data-page='music'] svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--note, #d6409f);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jukebox-note svg circle,
+.sticker-tab[data-page='music'] svg circle {
+  fill: var(--note, #d6409f);
+}
+.sticker-tab[data-page='music'] svg {
+  width: 62%;
+  height: 62%;
+}
+@keyframes note-dance {
+  50% {
+    translate: 0 calc(var(--u) * -1);
+    rotate: -12deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jukebox-note {
+    animation: none;
+  }
+}

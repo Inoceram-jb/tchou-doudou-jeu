@@ -1,0 +1,311 @@
+{
+  "format": "tchou-padprobe/1",
+  "label": "sf30-xinput",
+  "id": "Xbox 360 Controller (XInput STANDARD GAMEPAD)",
+  "mapping": "standard",
+  "buttonCount": 17,
+  "axisCount": 4,
+  "rest": {
+    "pressed": [],
+    "axes": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "steps": [
+    {
+      "position": "bottom",
+      "buttons": [
+        0
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          0
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "right",
+      "buttons": [
+        1
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          1
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "left",
+      "buttons": [
+        2
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          2
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "top",
+      "buttons": [
+        3
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          3
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "shoulderLeft",
+      "buttons": [
+        4
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          4
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "shoulderRight",
+      "buttons": [
+        5
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          5
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "triggerLeft",
+      "buttons": [
+        6
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          6
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "triggerRight",
+      "buttons": [
+        7
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          7
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "view",
+      "buttons": [
+        8
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          8
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "menu",
+      "buttons": [
+        9
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          9
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "dpadUp",
+      "buttons": [
+        12
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          12
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "dpadDown",
+      "buttons": [
+        13
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          13
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "dpadLeft",
+      "buttons": [
+        14
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          14
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "dpadRight",
+      "buttons": [
+        15
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          15
+        ],
+        "axes": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "stickLeft",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 0,
+          "value": -1
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          -1,
+          -0.1797,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "position": "stickRight",
+      "buttons": [],
+      "axes": [
+        {
+          "index": 0,
+          "value": 0.9922
+        }
+      ],
+      "snapshot": {
+        "pressed": [],
+        "axes": [
+          0.9922,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "date": "2026-11-11",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+}

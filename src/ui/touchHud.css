@@ -1,0 +1,455 @@
+/* Commandes au doigt (addendum 0.8, maquette du jalon B) : la racine du HUD porte `touch-mode`. */
+
+.touch-mode,
+.touch-screen {
+  /* Zones sûres : le jeu couvre l'écran (`viewport-fit=cover`, `pageGuards`). */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  /* Marge, gros bouton (≈ 2 cm sur l'iPad ; sur un téléphone, d'après la hauteur), coin. */
+  --t-m: clamp(8px, 2.5vmin, 24px);
+  --t-big: min(116px, max(14vmin, 25vh, 80px));
+  /* 44 px : au-delà, sur l'iPad, les lettres poussées à droite passent sous l'aiguillage. */
+  --t-corner: 44px;
+  /* Écart entre deux crans du levier, au plus ; le levier fait au plus 1,3 écart + 8 px de large. */
+  --t-pitch-max: 76px;
+  --t-lever-w-max: calc(var(--t-pitch-max) * 1.3 + 8px);
+}
+
+/* Seules les commandes visibles se touchent (un bouton transparent ne doit rien attraper). */
+.touch-mode .hud-button,
+.touch-mode .show-start .hud-start-a,
+.touch-mode .show-junction .junction-arrow,
+.touch-mode .in-depot .hud-album-key,
+.touch-mode .show-hat .hud-hat,
+.touch-mode .touch-corner,
+.touch-screen .touch-corner {
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Les boutons restent affichés ; couleurs de la manette, sans les lettres (§1). */
+.touch-mode .hud-buttons {
+  opacity: 1;
+  translate: 0 0;
+}
+.touch-mode .pastille {
+  color: transparent;
+  text-shadow: none;
+}
+/* Le levier remplace l'indicateur des crans. */
+.touch-mode .hud-notches {
+  display: none;
+}
+
+/* ——— Sur la voie : sifflet (coin) et vue (à sa gauche, un peu plus haut), en gros ——— */
+.touch-mode .hud:not(.in-depot) .hud-buttons {
+  display: contents;
+}
+.touch-mode .hud:not(.in-depot) .hud-button-a,
+.touch-mode .hud:not(.in-depot) .hud-button-b {
+  display: none;
+}
+.touch-mode .hud:not(.in-depot) .hud-button-x,
+.touch-mode .hud:not(.in-depot) .hud-button-y {
+  position: absolute;
+  opacity: 0.9;
+}
+.touch-mode .hud:not(.in-depot) .hud-button-x {
+  right: calc(var(--safe-r) + var(--t-m));
+  bottom: calc(var(--safe-b) + var(--t-m));
+}
+.touch-mode .hud:not(.in-depot) .hud-button-x .pastille {
+  --s: var(--t-big);
+}
+.touch-mode .hud:not(.in-depot) .hud-button-y {
+  right: calc(var(--safe-r) + var(--t-m) * 1.9 + var(--t-big));
+  bottom: calc(var(--safe-b) + var(--t-m) + var(--t-big) * 0.28);
+}
+.touch-mode .hud:not(.in-depot) .hud-button-y .pastille {
+  --s: calc(var(--t-big) * 0.93);
+}
+/* L'icône au milieu de la pastille, en blanc (plus de lettre à côté), sur la voie et au dépôt. */
+.touch-mode .hud-button .hud-icon {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  box-shadow: none;
+}
+.touch-mode .hud-button .hud-icon svg {
+  width: 54%;
+  height: 54%;
+  fill: #fff;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.18));
+}
+.touch-mode .hud:not(.in-depot) .hud-button-y .hud-icon svg circle {
+  fill: var(--pad-y);
+}
+.touch-mode .hud-duck {
+  font-size: calc(var(--t-big) * 0.5);
+}
+
+/* ——— Levier à 5 crans (bas gauche) : 🐆 🐇 🐢, arrêt, recul (sous l'arrêt, un peu à part) ——— */
+.touch-lever {
+  /* Hauteur de l'album des lettres (haut gauche) : le prénom, puis le reste de l'alphabet sur
+     deux rangées une fois le prénom complet (sinon le levier les recouvre sur un téléphone). */
+  --album-h: calc(var(--u) * 12);
+  /* Écart entre deux crans : ce que laisse la hauteur de l'écran sous l'album, 76 px au plus. */
+  --pitch: min(
+    var(--t-pitch-max),
+    max(36px, (100dvh - var(--safe-b) - var(--t-m) * 2 - var(--album-h)) / 5.48)
+  );
+  --pad: calc(var(--pitch) * 0.14);
+  --gap: calc(var(--pitch) * 0.2);
+  --puck: calc(var(--pitch) * 1.3);
+  position: absolute;
+  left: calc(var(--safe-l) + var(--t-m));
+  bottom: calc(var(--safe-b) + var(--t-m));
+  display: none;
+  box-sizing: border-box;
+  width: calc(var(--puck) + 8px);
+  padding: var(--pad) 0;
+  border-radius: 999px;
+  background: var(--cream);
+  opacity: 0.92;
+  box-shadow:
+    0 calc(var(--u) * 0.6) 0 #e4cfa8,
+    0 calc(var(--u) * 1.2) calc(var(--u) * 2.4) rgb(0 0 0 / 0.18);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.touch-mode .hud:not(.in-depot) .touch-lever {
+  display: block;
+  pointer-events: auto;
+}
+.album-rest-open .touch-lever {
+  --album-h: calc(var(--u) * 22);
+}
+.lever-groove {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pad) + var(--pitch) / 2);
+  bottom: calc(var(--pad) + var(--pitch) / 2);
+  width: 18%;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: color-mix(in srgb, #c99a62 55%, var(--cream));
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.18);
+}
+.lever-notch {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  height: var(--pitch);
+}
+.lever-notch[data-notch='-1'] {
+  margin-top: var(--gap);
+}
+.lever-notch > * {
+  opacity: 0.85;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Une ombre autour des animaux : le lapin, blanc, se perdait sur le crème (Motorola). */
+.lever-notch .emoji {
+  font-size: calc(var(--pitch) * 0.56);
+  filter: drop-shadow(0 0 1.5px rgb(42 39 51 / 0.6));
+}
+.lever-notch svg {
+  width: calc(var(--pitch) * 0.5);
+  height: calc(var(--pitch) * 0.5);
+  fill: var(--b);
+}
+.lever-notch[data-notch='-1'] svg {
+  fill: #f76b15;
+}
+.lever-notch.on > * {
+  opacity: 1;
+  scale: 1.35;
+}
+.lever-notch.on svg {
+  fill: #fff;
+}
+/* La pastille glisse jusqu'au cran visé ; verte en avant, rouge à l'arrêt, orange en recul. */
+.lever-puck {
+  --c: var(--a);
+  --k: 3;
+  --g: 0;
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(var(--pad) + var(--k) * var(--pitch) + var(--g) * var(--gap) + var(--pitch) / 2);
+  width: var(--puck);
+  height: var(--puck);
+  box-sizing: border-box;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: calc(var(--puck) * 0.06) solid #fff;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--c) 65%, #fff) 0%,
+    var(--c) 55%
+  );
+  box-shadow:
+    0 calc(var(--puck) * 0.07) 0 color-mix(in srgb, var(--c) 70%, #000),
+    0 calc(var(--puck) * 0.12) calc(var(--puck) * 0.22) rgb(0 0 0 / 0.25);
+  transition: top 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.touch-lever[data-shown='3'] .lever-puck {
+  --k: 0;
+}
+.touch-lever[data-shown='2'] .lever-puck {
+  --k: 1;
+}
+.touch-lever[data-shown='1'] .lever-puck {
+  --k: 2;
+}
+.touch-lever[data-shown='0'] .lever-puck {
+  --k: 3;
+  --c: var(--b);
+}
+.touch-lever[data-shown='-1'] .lever-puck {
+  --k: 4;
+  --g: 1;
+  --c: #f76b15;
+}
+/* Indices : « on repart en avant ? » (heurtoir) sur la tortue, la gare approche sur l'arrêt. */
+.touch-mode .hud:has(.hud-button-a.hint) .lever-notch[data-notch='1'] > *,
+.touch-mode .hud:has(.hud-button-b.hint) .lever-notch[data-notch='0'] > * {
+  animation: breathe 0.7s ease-in-out infinite;
+}
+
+/* La main 👆 (premier départ au doigt) : de la tortue au guépard, le long d'une flèche. */
+.lever-hand,
+.lever-trail {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+}
+.touch-hand-on .lever-hand,
+.touch-hand-on .lever-trail {
+  display: block;
+}
+.lever-hand {
+  left: 42%;
+  top: calc(var(--pad) + var(--pitch) * 2.55);
+  font-size: calc(var(--puck) * 0.85);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
+  animation: lever-hand 1.8s ease-in-out infinite;
+}
+@keyframes lever-hand {
+  0%,
+  15% {
+    translate: 0 0;
+  }
+  70%,
+  100% {
+    translate: 0 calc(var(--pitch) * -2);
+  }
+}
+.lever-trail {
+  left: calc(100% + var(--t-m) * 0.6);
+  top: calc(var(--pad) + var(--pitch) / 2);
+  height: calc(var(--pitch) * 2);
+  border-left: 6px dashed #fff;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
+}
+.lever-trail::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  border: 9px solid transparent;
+  border-top: 0;
+  border-bottom: 14px solid #fff;
+}
+
+/* ——— Phares (petit, au-dessus du sifflet) et dépôt (à l'arrêt, sous les wagons) ——— */
+.touch-lights,
+.touch-depot {
+  position: absolute;
+  display: none;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: calc(var(--s) * 0.06) solid #fff;
+  background: var(--cream);
+  box-shadow:
+    0 calc(var(--s) * 0.07) 0 #e4cfa8,
+    0 calc(var(--s) * 0.12) calc(var(--s) * 0.22) rgb(0 0 0 / 0.25);
+  opacity: 0.9;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.touch-lights .emoji,
+.touch-depot .emoji {
+  font-size: calc(var(--s) * 0.5);
+}
+.touch-lights {
+  --s: calc(var(--t-big) * 0.57);
+  right: calc(var(--safe-r) + var(--t-m) + var(--t-big) * 0.335);
+  bottom: calc(var(--safe-b) + var(--t-m) * 1.9 + var(--t-big));
+}
+.touch-lights .emoji {
+  filter: grayscale(0.6);
+  opacity: 0.75;
+}
+.touch-lights-on .touch-lights {
+  background: #ffe58a;
+  box-shadow:
+    0 0 0 4px rgb(255 229 138 / 0.45),
+    0 0 26px 8px rgb(255 214 90 / 0.65);
+}
+.touch-lights-on .touch-lights .emoji {
+  filter: none;
+  opacity: 1;
+}
+.touch-depot {
+  --s: calc(var(--t-big) * 0.72);
+  right: calc(var(--safe-r) + var(--u) * 3);
+  top: calc(var(--safe-t) + var(--u) * 24 + var(--t-m));
+  animation: touch-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.touch-mode .hud:not(.in-depot) .touch-lights,
+.touch-mode.touch-depot-on .hud:not(.in-depot) .touch-depot {
+  display: grid;
+  pointer-events: auto;
+}
+@keyframes touch-pop {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+/* Écran bas (téléphone dans le navigateur) : les phares à gauche de la vue, le dépôt a sa place. */
+@media (max-height: 300px) {
+  .touch-lights {
+    right: calc(var(--safe-r) + var(--t-m) * 2.9 + var(--t-big) * 1.93);
+    bottom: calc(var(--safe-b) + var(--t-m));
+  }
+}
+
+/* La notification d'un autocollant (bas gauche, au-dessus des crans à la manette) : à droite du
+   levier, sinon elle se pose dessus (vu en test). */
+.touch-mode .sticker-toast {
+  left: calc(var(--safe-l) + var(--t-m) * 2 + var(--t-lever-w-max));
+  bottom: calc(var(--safe-b) + var(--u) * 14);
+}
+
+/* Écran calme (fin de session) : seul le gros bouton reste, pour rejouer. */
+.touch-mode .hud.session-over .hud-button,
+.touch-mode .hud.session-over .touch-lever,
+.touch-mode .hud.session-over .touch-lights,
+.touch-mode .hud.session-over .touch-depot {
+  visibility: hidden;
+}
+
+/* ——— Départ : le gros bouton vert, avec la flèche (sans lettre) ; plus gros sur la voie
+   seulement (au dépôt, il cacherait la loco choisie) ——— */
+.touch-mode .hud-start-a {
+  position: relative;
+}
+.touch-mode .hud:not(.in-depot) .hud-start-a {
+  --s: max(calc(var(--u) * 20), min(120px, 40vh));
+}
+.touch-mode .hud-start-a::after {
+  content: '';
+  position: absolute;
+  inset: 25%;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l8 9h-5v9H9v-9H4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l8 9h-5v9H9v-9H4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* ——— Aiguillage : les flèches, plus grosses sur un téléphone ——— */
+.touch-mode .hud-junction {
+  --ja: max(calc(var(--u) * 13), min(88px, 23vh));
+  top: calc(var(--safe-t) + var(--u) * 3);
+  gap: calc(var(--ja) * 0.38);
+  padding: calc(var(--ja) * 0.12) calc(var(--ja) * 0.23);
+}
+.touch-mode .junction-arrow {
+  width: var(--ja);
+  height: var(--ja);
+}
+.touch-mode .junction-icon {
+  right: calc(var(--ja) * -0.11);
+  bottom: calc(var(--ja) * -0.11);
+  width: calc(var(--ja) * 0.43);
+  height: calc(var(--ja) * 0.43);
+  font-size: calc(var(--ja) * 0.26);
+}
+
+/* ——— Haut de l'écran : dans les zones sûres ; les lettres à droite du coin du parent ——— */
+.touch-mode .hud-album {
+  left: calc(var(--safe-l) + var(--t-corner) + var(--u));
+  top: calc(var(--safe-t) + var(--u) * 3);
+}
+.touch-mode .hud-wagons,
+.touch-mode .hud-sound,
+.touch-mode .session-disc {
+  margin-right: var(--safe-r);
+}
+
+/* Coin du menu parent (haut gauche), maintenu 3 s ; son repère, à peine visible. */
+.touch-corner {
+  position: absolute;
+  left: var(--safe-l, 0px);
+  top: var(--safe-t, 0px);
+  display: none;
+  width: var(--t-corner, 44px);
+  height: var(--t-corner, 44px);
+}
+/* Sur un écran tactile, même en commandes classiques : sans manette, c'est le seul accès au menu. */
+.touch-mode .touch-corner,
+.touch-screen .touch-corner {
+  display: block;
+}
+.touch-corner::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: 0 0 0 1.5px rgb(42 39 51 / 0.18);
+}
+
+/* Portrait : voile et téléphone qui tourne ; le train s'arrête jusqu'au retour en paysage. */
+.touch-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  place-items: center;
+  background: rgb(42 39 51 / 0.82);
+  pointer-events: auto;
+  touch-action: none;
+}
+.touch-portrait-on .touch-portrait {
+  display: grid;
+}
+.touch-portrait-phone {
+  font-size: 30vmin;
+  animation: touch-turn 2.4s ease-in-out infinite;
+}
+@keyframes touch-turn {
+  0%,
+  25% {
+    rotate: 0deg;
+  }
+  55%,
+  100% {
+    rotate: -90deg;
+  }
+}

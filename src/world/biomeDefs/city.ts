@@ -1,0 +1,43 @@
+import type { BiomeDefinition } from '../biomes';
+
+export const city: BiomeDefinition = {
+  id: 'city',
+  sky: '#AEDCF5',
+  fog: '#DDE4EF',
+  ground: { low: '#CFCBD6', high: '#C2BECB', pattern: 'city' },
+  terrain: { amplitude: 0.4, scale: 120 },
+  decor: [
+    { kind: 'building', weight: 5 },
+    { kind: 'tallBuilding', weight: 2.5 },
+    { kind: 'lamppost', weight: 2 },
+    { kind: 'roundTree', weight: 1.5 },
+    { kind: 'flowers', weight: 0.8 },
+    { kind: 'fountain', weight: 0.3 },
+    { kind: 'kiosk', weight: 0.3 },
+    { kind: 'crane', weight: 0.25 },
+  ],
+  density: 4,
+  fences: 0,
+  trackElevation: 0,
+  features: [{ kind: 'crossing', weight: 4 }],
+  tunnelMound: 'grass',
+  hills: { height: 26, color: '#BAC3D4', peaks: false },
+  ambience: {
+    day: { city: 0.5, chimes: 0.35, birds: 0.15 },
+    night: { city: 0.25, chimes: 0.15, crickets: 0.3 },
+  },
+  music: { day: 'city_day', night: 'city_night' },
+  icon: '🏠',
+  sticker: 'city',
+  agents: { bird: 2, pedestrian: 4, child: 2, dog: 1.5 },
+  events: { balloon: 2, plane: 2, convoy: 4, shootingStar: 3 },
+  // Action « vache » du copilote : des chiens (0.4.1 B4).
+  herdKind: 'dog',
+  countAnimals: [],
+  fireflies: 0,
+  canWater: false,
+  fireworks: true,
+  sunGlow: 0,
+  precipitation: 'rain',
+  rarity: 0,
+};

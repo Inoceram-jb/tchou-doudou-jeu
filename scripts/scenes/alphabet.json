@@ -1,0 +1,7 @@
+{
+  "settings": { "playerName": "Amélie" },
+  "progress": {
+    "nameLetters": ["A", "M", "E", "L", "I", "E"],
+    "alphabet": ["B", "C", "F", "G", "H", "J", "K"]
+  }
+}

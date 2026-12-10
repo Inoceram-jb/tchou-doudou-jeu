@@ -1,0 +1,109 @@
+/*
+ * Cinématique de surprise (GDD §12) : une grande pastille crème rebondit au milieu de
+ * l'écran avec l'objet débloqué, des étincelles tournent autour, puis tout repart (5 s).
+ */
+.surprise-card {
+  --u: min(1vmin, 1.6vh);
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding-bottom: calc(var(--u) * 14);
+  pointer-events: none;
+}
+.surprise-card.show {
+  display: grid;
+}
+
+.surprise-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fffdf6 0%, #fff3dc 65%, #ffe2ad 100%);
+  box-shadow:
+    0 calc(var(--u) * 1.2) 0 #e4cfa8,
+    0 calc(var(--u) * 2) calc(var(--u) * 6) rgb(0 0 0 / 0.18),
+    0 0 0 calc(var(--u) * 1.4) rgb(255 255 255 / 0.55);
+  animation: surprise-life 5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.surprise-main {
+  font-size: calc(var(--u) * 19);
+  line-height: 1;
+  animation: surprise-wobble 1.6s ease-in-out 0.6s infinite;
+}
+.surprise-badge {
+  position: absolute;
+  right: calc(var(--u) * 3);
+  bottom: calc(var(--u) * 3);
+  font-size: calc(var(--u) * 9);
+  line-height: 1;
+  filter: drop-shadow(0 calc(var(--u) * 0.5) 0 rgb(0 0 0 / 0.12));
+}
+
+.surprise-spark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--u) * 6);
+  line-height: 1;
+  animation: surprise-orbit 3s linear infinite;
+}
+.surprise-spark.s2 {
+  animation-delay: -1s;
+}
+.surprise-spark.s3 {
+  animation-delay: -2s;
+}
+
+@keyframes surprise-life {
+  0% {
+    transform: scale(0) rotate(-12deg);
+  }
+  12% {
+    transform: scale(1.12) rotate(4deg);
+  }
+  18% {
+    transform: scale(1) rotate(0deg);
+  }
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.2) translateY(calc(var(--u) * -20));
+    opacity: 0;
+  }
+}
+
+@keyframes surprise-wobble {
+  0%,
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.06);
+  }
+}
+
+/* Une étincelle fait le tour de la pastille (l'élément occupe tout le disque). */
+@keyframes surprise-orbit {
+  from {
+    transform: rotate(0deg) translateY(calc(var(--u) * -21)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateY(calc(var(--u) * -21)) rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surprise-disc,
+  .surprise-main,
+  .surprise-spark {
+    animation: none;
+  }
+}

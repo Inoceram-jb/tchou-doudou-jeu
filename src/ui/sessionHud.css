@@ -1,0 +1,147 @@
+/* HUD de la session (addendum 0.1.1 §P1, §P3) : disque du minuteur, écran verrouillé. */
+.session-hud {
+  --u: min(1vmin, 1.6vh);
+  --cream: #fff8ec;
+  --ink: #2a2733;
+  --timer: #f76b15;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Disque façon Time Timer, sans chiffres : le secteur orange recule vers midi. Tout en haut à
+   droite, au-dessus du compteur de wagons, à la place du bouton « son coupé » (qui disparaît au
+   premier appui, avant la session) : le menu du copilote, sous les wagons, reste libre.
+   Environ 90 px sur un écran 1080p. */
+.session-disc {
+  --left: 1;
+  position: absolute;
+  right: calc(var(--u) * 3);
+  top: calc(var(--u) * 3);
+  width: calc(var(--u) * 9);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: calc(var(--u) * 0.5) solid #fff;
+  background: conic-gradient(var(--cream) calc((1 - var(--left)) * 1turn), var(--timer) 0);
+  box-shadow: 0 calc(var(--u) * 0.6) 0 #e4cfa8;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+/* Le bouton central du Time Timer. */
+.session-disc::after {
+  content: '';
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background: #fff;
+}
+.session-hud.has-disc .session-disc {
+  opacity: 1;
+}
+.session-hud.calm .session-disc {
+  opacity: 0;
+}
+/* Les 2 dernières minutes : il pulse doucement. */
+.session-hud.warning .session-disc {
+  animation: disc-pulse 1.6s ease-in-out infinite;
+}
+@keyframes disc-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.14;
+  }
+}
+
+/* Écran verrouillé : une grande personne dans une pastille, dans le ciel au-dessus de la remise
+   (à gauche : la vue « bonne nuit » met le pignon et les Z au milieu). */
+.session-adult {
+  position: absolute;
+  left: 22%;
+  top: calc(var(--u) * 4);
+  width: calc(var(--u) * 14);
+  translate: -50% 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.session-hud.locked .session-adult {
+  opacity: 1;
+}
+.session-adult svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 calc(var(--u) * 0.6) 0 #e4cfa8);
+}
+.session-adult .badge {
+  fill: var(--cream);
+  stroke: #fff;
+  stroke-width: 4;
+}
+.session-adult .adult * {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 0;
+  stroke-linecap: round;
+}
+.session-adult .limb {
+  stroke-width: 6;
+}
+.adult-arm {
+  transform-box: view-box;
+  transform-origin: 59px 41px;
+}
+.session-hud.waving .adult-arm {
+  animation: adult-wave 0.45s ease-in-out infinite alternate;
+}
+@keyframes adult-wave {
+  from {
+    rotate: -20deg;
+  }
+  to {
+    rotate: 24deg;
+  }
+}
+
+/* Rappel « Ctrl + P » pour l'adulte (addendum 0.4.1 A3) : petit et discret, en bas à gauche (en
+   haut, il toucherait la grande personne). À la remise jusqu'au premier départ, sur l'écran
+   verrouillé tant qu'il dure : la barre des crans, en bas à gauche, n'est que sur la voie. */
+.menu-reminder {
+  position: absolute;
+  left: calc(var(--u) * 2);
+  bottom: calc(var(--u) * 2);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.4);
+  border-radius: calc(var(--u) * 1.4);
+  background: rgb(255 248 236 / 0.75);
+  color: #55505f;
+  font: 600 calc(var(--u) * 1.9) / 1.5 system-ui, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+.session-hud.menu-reminder-on .menu-reminder {
+  opacity: 1;
+  visibility: visible;
+}
+.menu-reminder-pad {
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--u) * 3.2);
+  aspect-ratio: 1;
+  margin-inline: calc(var(--u) * 0.2);
+  vertical-align: middle;
+  border-radius: 50%;
+  background: #7c7a87;
+  color: #fff;
+  font-size: calc(var(--u) * 1.9);
+  line-height: 1;
+}
+.menu-reminder-pad svg {
+  width: 75%;
+  height: 75%;
+}

@@ -1,0 +1,269 @@
+/* Menu parent (GDD §3.5) : pour l'adulte, le texte est permis ; sobre, lisible, au calme. */
+.parent-menu {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 16px;
+  background: rgb(42 39 51 / 0.45);
+  backdrop-filter: blur(3px);
+  font-family: Fredoka, 'Baloo 2', system-ui, sans-serif;
+  color: #2a2733;
+  z-index: 20;
+  /* Le calque d'interface laisse passer la souris vers le canvas ; pas le menu parent. */
+  pointer-events: auto;
+}
+.parent-menu.open {
+  display: grid;
+}
+.parent-card {
+  width: min(500px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 24px 28px 20px;
+  border-radius: 24px;
+  background: #fff8ec;
+  box-shadow:
+    0 6px 0 #e4cfa8,
+    0 18px 40px rgb(0 0 0 / 0.25);
+}
+.parent-card h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+.parent-field {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.parent-field select {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border: 2px solid #d9c6a3;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+}
+.parent-field select:focus {
+  outline: 3px solid #3e8ede;
+  outline-offset: 1px;
+  border-color: #3e8ede;
+}
+.parent-field input {
+  font: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border: 2px solid #d9c6a3;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+}
+.parent-field input:focus {
+  outline: 3px solid #3e8ede;
+  outline-offset: 1px;
+  border-color: #3e8ede;
+}
+.parent-help,
+.parent-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #5b5566;
+}
+.parent-hint {
+  font-size: 12.5px;
+}
+.parent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.parent-actions button {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+}
+.parent-cancel {
+  background: transparent;
+  color: #5b5566;
+}
+.parent-cancel:hover {
+  background: rgb(0 0 0 / 0.06);
+}
+.parent-ok {
+  background: #46a758;
+  color: #fff;
+  box-shadow: 0 3px 0 #2f7d3f;
+}
+.parent-ok:hover {
+  background: #3f9a50;
+}
+.parent-actions button:focus-visible {
+  outline: 3px solid #3e8ede;
+  outline-offset: 2px;
+}
+
+/* Lignes de réglage : libellé à gauche, contrôle à droite. */
+.parent-group {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 14px 10px;
+  border: 2px solid #ecdcbf;
+  border-radius: 16px;
+}
+.parent-group legend {
+  padding: 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.parent-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.parent-group .parent-row {
+  grid-template-columns: 5.5em 1fr 3.4em;
+}
+.parent-row output {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #5b5566;
+}
+.parent-row select {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border: 2px solid #d9c6a3;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  max-width: 15em;
+}
+.parent-row input[type='range'] {
+  width: 100%;
+  accent-color: #3e8ede;
+}
+.parent-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: #46a758;
+}
+.parent-row-end {
+  grid-template-columns: 1fr;
+  justify-items: end;
+}
+.parent-row[hidden] {
+  display: none;
+}
+.parent-secondary,
+.parent-danger,
+.parent-danger-strong {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #d9c6a3;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+.parent-secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.parent-danger {
+  border-color: #f0b9bb;
+  color: #b4282d;
+}
+.parent-danger-strong {
+  border: 0;
+  background: #e5484d;
+  color: #fff;
+  box-shadow: 0 3px 0 #b4282d;
+}
+.parent-confirm {
+  display: none;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fde8e8;
+}
+.parent-confirm.open {
+  display: grid;
+}
+.parent-confirm p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #b4282d;
+}
+
+/* Réglage choisi à la manette : bien visible de loin. */
+.parent-menu .pad-focus {
+  outline: 4px solid #3e8ede;
+  outline-offset: 3px;
+}
+.parent-row select:focus,
+.parent-row input:focus-visible,
+.parent-secondary:focus-visible,
+.parent-danger:focus-visible,
+.parent-danger-strong:focus-visible {
+  outline: 3px solid #3e8ede;
+  outline-offset: 2px;
+}
+
+.parent-col {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+/* Au doigt (addendum 0.8 C) : la carte défile au doigt ; pas de panneau des touches. */
+.parent-card {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.touch-mode .parent-menu [data-row='bindings'] {
+  display: none;
+}
+/* Téléphone en paysage : moins de marges, plus de place pour défiler. */
+@media (max-height: 500px) {
+  .parent-menu {
+    padding: 8px;
+  }
+  .parent-card {
+    max-height: calc(100dvh - 16px);
+    padding: 14px 18px;
+  }
+}
+
+/* Écran large : deux colonnes (prénom et volumes ; le reste), tout tient sans défiler. */
+@media (min-width: 820px) {
+  .parent-card {
+    width: min(900px, 100%);
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .parent-card > h2,
+  .parent-card > .parent-actions,
+  .parent-card > .parent-hint {
+    grid-column: 1 / -1;
+  }
+}

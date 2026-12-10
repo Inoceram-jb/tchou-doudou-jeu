@@ -1,0 +1,260 @@
+/* Dépôt et album au doigt (addendum 0.8 C, maquette validée le 4 décembre). */
+
+/* ——— Boutons : sifflet au coin, « partir » à sa gauche, 🎩 (étape loco) ou rouge (étape
+   wagons) au-dessus du sifflet ; pas de vert (la flèche sous la plaque, l'étagère au doigt) ——— */
+.touch-mode .in-depot .hud-buttons {
+  display: contents;
+}
+.touch-mode .in-depot .hud-button {
+  position: absolute;
+  opacity: 0.9;
+}
+.touch-mode .in-depot .hud-button-a,
+.touch-mode .in-depot.show-start:not(.album-open) .hud-button-b,
+.touch-mode .in-depot.album-open .hud-button-y {
+  display: none;
+}
+.touch-mode .in-depot .hud-button-x {
+  right: calc(var(--safe-r) + var(--t-m));
+  bottom: calc(var(--safe-b) + var(--t-m));
+}
+.touch-mode .in-depot .hud-button-x .pastille {
+  --s: var(--t-big);
+}
+.touch-mode .in-depot .hud-button-y {
+  right: calc(var(--safe-r) + var(--t-m) * 1.9 + var(--t-big));
+  bottom: calc(var(--safe-b) + var(--t-m) + var(--t-big) * 0.28);
+}
+.touch-mode .in-depot .hud-button-y .pastille {
+  --s: calc(var(--t-big) * 0.93);
+}
+.touch-mode .in-depot .hud-button-b,
+.touch-mode .in-depot .hud-hat {
+  right: calc(var(--safe-r) + var(--t-m) + var(--t-big) * 0.215);
+  bottom: calc(var(--safe-b) + var(--t-m) * 1.9 + var(--t-big));
+}
+.touch-mode .in-depot .hud-button-b .pastille,
+.touch-mode .in-depot .hud-hat .hud-dpad {
+  --s: calc(var(--t-big) * 0.57);
+  width: var(--s);
+  height: var(--s);
+}
+/* Album ouvert : seul le rouge reste (il le referme), dans le coin du sifflet. */
+.touch-mode .in-depot.album-open .hud-button-b {
+  right: calc(var(--safe-r) + var(--t-m));
+  bottom: calc(var(--safe-b) + var(--t-m));
+}
+.touch-mode .in-depot.album-open .hud-button-b .pastille {
+  --s: calc(var(--t-big) * 0.72);
+}
+
+/* 🎩 : une pastille crème, le chapeau au milieu (chaque toucher passe au suivant). */
+.touch-mode .hud-hat .hud-dpad svg {
+  display: none;
+}
+.touch-mode .hud-hat .hud-dpad {
+  border-width: calc(var(--s) * 0.06);
+}
+.touch-mode .hud-hat .hud-icon {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  box-shadow: none;
+  font-size: calc(var(--t-big) * 0.3);
+  pointer-events: none;
+}
+
+/* La clé de l'album (haut droite) : assez grosse pour un doigt. */
+.touch-mode .hud-album-key .pastille {
+  --s: max(calc(var(--u) * 8), 44px);
+}
+
+/* ——— Pots de peinture (haut, au centre) et rangée des lettres (0.9 D1, dessous) : le dernier
+   wagon prend la couleur ou la lettre touchée ——— */
+.touch-pots,
+.touch-letters {
+  /* --pot : la pastille sans sa bordure (u × 0,5 de chaque côté) ; --tile : sa taille à l'écran.
+     Au plus 64 : 72 px sur l'iPad, comme validé en 0.8 C (la barre, bornée à la moitié de
+     l'écran par left: 50 %, comprimait alors les pots, et pas toujours : 0.9 D1). */
+  --pot: clamp(36px, 9vmin, 64px);
+  --tile: calc(var(--pot) + var(--u));
+  position: absolute;
+  left: 50%;
+  top: calc(var(--safe-t) + var(--u) * 2.5);
+  display: none;
+  padding: calc(var(--pot) * 0.16) calc(var(--pot) * 0.3);
+  border-radius: 999px;
+  background: var(--cream);
+  opacity: 0.94;
+  translate: -50% 0;
+  box-shadow:
+    0 5px 0 #e4cfa8,
+    0 9px 20px rgb(0 0 0 / 0.2);
+}
+.touch-pots {
+  align-items: center;
+  gap: calc(var(--pot) * 0.28);
+}
+.touch-mode .touch-pots.on {
+  display: flex;
+}
+/* Sous la barre des pots (un pot et ses marges de haut, puis un écart de 0,2 pot), au plus 80 %
+   de l'écran ; elle défile au doigt. Au Motorola, elle laisse voir la lettre des wagons. */
+.touch-letters {
+  top: calc(var(--safe-t) + var(--u) * 2.5 + var(--tile) + var(--pot) * 0.52);
+  max-width: 80vw;
+}
+.touch-mode .touch-letters.on {
+  display: block;
+}
+.touch-letters-track {
+  --fl: 0px;
+  --fr: 0px;
+  position: relative;
+  display: flex;
+  gap: calc(var(--pot) * 0.28);
+  overflow: hidden;
+  /* De la place pour l'anneau de la lettre entourée, que le défilement couperait. */
+  padding: calc(var(--pot) * 0.18);
+  margin: calc(var(--pot) * -0.18);
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fl),
+    #000 calc(100% - var(--fr)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fl),
+    #000 calc(100% - var(--fr)),
+    transparent 100%
+  );
+}
+/* Fondu du côté des lettres cachées. */
+.touch-letters.fade-left .touch-letters-track {
+  --fl: calc(var(--pot) * 0.9);
+}
+.touch-letters.fade-right .touch-letters-track {
+  --fr: calc(var(--pot) * 0.9);
+}
+.touch-letter {
+  flex: none;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: calc(var(--tile) * 0.24);
+  font-size: calc(var(--tile) * 0.62);
+}
+.touch-letter.on {
+  outline: calc(var(--pot) * 0.1) solid var(--ink);
+  outline-offset: calc(var(--pot) * 0.06);
+}
+.touch-pot {
+  --s: var(--pot);
+  flex: none;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.touch-pot.on {
+  outline: calc(var(--pot) * 0.1) solid var(--ink);
+  outline-offset: calc(var(--pot) * 0.06);
+}
+
+/* ——— La main 👆 (premier passage à l'étape wagons) : elle tape sur un wagon de l'étagère ——— */
+.touch-shelf-hand {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+.touch-mode .touch-shelf-hand.on {
+  display: block;
+}
+.touch-shelf-finger {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  font-size: calc(var(--t-big) * 0.8);
+  translate: -32% 0;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
+  animation: shelf-tap 1.2s ease-in-out infinite;
+}
+@keyframes shelf-tap {
+  0%,
+  100% {
+    translate: -32% 10%;
+  }
+  45% {
+    translate: -32% -12%;
+  }
+}
+
+/* ——— Album : touchable (onglets, flèches, vignettes, fond pour le refermer) ——— */
+.touch-mode .sticker-album.open {
+  pointer-events: auto;
+  touch-action: none;
+}
+.touch-mode .sticker-album .sticker-turn {
+  --turn: max(calc(var(--u) * 9), 52px);
+  width: var(--turn);
+  height: var(--turn);
+}
+/* Grossies, elles restent hors de la page (sans couvrir les autocollants). */
+.touch-mode .sticker-album .sticker-turn[data-dir='prev'] {
+  left: calc(var(--turn) * -0.62);
+}
+.touch-mode .sticker-album .sticker-turn[data-dir='next'] {
+  right: calc(var(--turn) * -0.62);
+}
+.touch-mode .sticker-album .sticker-tab {
+  position: relative;
+}
+/* Un onglet se touche un peu au-delà de son dessin. */
+.touch-mode .sticker-album .sticker-tab::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+}
+
+/* ——— Rappel du menu parent : au doigt, le coin ; à l'étape loco seulement (sur un téléphone,
+   il couvrirait l'étagère) ——— */
+.menu-reminder-touch {
+  display: none;
+}
+.touch-mode .menu-reminder-classic {
+  display: none;
+}
+.touch-mode .menu-reminder-touch {
+  display: inline;
+}
+.touch-mode:has(.hud.in-depot:not(.show-start)) .menu-reminder {
+  visibility: hidden;
+}
+
+/* Recette : illisible sur un téléphone, et sur l'écran du soir la grande personne, en haut à
+   gauche elle aussi, passait pour le coin. Au doigt, le rappel se pose contre le repère du coin
+   (son milieu : 14,5 px), lisible partout ; la grande personne passe à droite. */
+.touch-mode .menu-reminder {
+  left: calc(var(--safe-l) + 26px);
+  top: calc(var(--safe-t) + 14.5px);
+  bottom: auto;
+  translate: 0 -50%;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: max(14px, calc(var(--u) * 1.9));
+  white-space: nowrap;
+}
+.touch-mode .session-adult {
+  left: 78%;
+}
+/* Le repère du coin se voit mieux tant que le rappel le montre. */
+.touch-mode:has(.menu-reminder-on) .touch-corner::after {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgb(42 39 51 / 0.45);
+}

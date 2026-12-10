@@ -1,0 +1,206 @@
+{
+  "format": "tchou-padprobe/1",
+  "label": "usb-gamepad-standard",
+  "id": "USB Gamepad  (STANDARD GAMEPAD Vendor: 0079 Product: 0011)",
+  "mapping": "standard",
+  "buttonCount": 16,
+  "axisCount": 0,
+  "rest": {
+    "pressed": [],
+    "axes": []
+  },
+  "steps": [
+    {
+      "position": "bottom",
+      "buttons": [
+        0
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          0
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "right",
+      "buttons": [
+        1
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          1
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "left",
+      "buttons": [
+        2
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          2
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "top",
+      "buttons": [
+        3
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          3
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "shoulderLeft",
+      "buttons": [
+        4
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          4
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "shoulderRight",
+      "buttons": [
+        5
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          5
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "triggerLeft",
+      "buttons": [
+        4
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          4
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "triggerRight",
+      "buttons": [
+        5
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          5
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "view",
+      "buttons": [
+        8
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          8
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "menu",
+      "buttons": [
+        9
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          9
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "dpadUp",
+      "buttons": [
+        12
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          12
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "dpadDown",
+      "buttons": [
+        13
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          13
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "dpadLeft",
+      "buttons": [
+        14
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          14
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "dpadRight",
+      "buttons": [
+        15
+      ],
+      "axes": [],
+      "snapshot": {
+        "pressed": [
+          15
+        ],
+        "axes": []
+      }
+    },
+    {
+      "position": "stickLeft",
+      "skipped": true
+    },
+    {
+      "position": "stickRight",
+      "skipped": true
+    }
+  ],
+  "date": "2026-11-11",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+}

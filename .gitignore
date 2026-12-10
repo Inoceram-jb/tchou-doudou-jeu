@@ -1,0 +1,36 @@
+node_modules
+dist
+test-results/
+playwright-report/
+*.local
+.DS_Store
+Thumbs.db
+# Archives sources Kenney, à la racine seulement (git ignore la casse sous Windows :
+# sans le « / » de tête, le motif attrapait aussi public/models/kenney/)
+/Kenney/
+
+# Traces de plantage du shell (Git Bash)
+*.stackdump
+
+# Sorties des outils (scripts/gate.sh, scripts/capture.ts, scripts/publish-public.ts)
+.gate/
+captures/
+
+# Prises de voix (WAV, lourds) et page d'écoute de la découpe (scripts/voice-split.ts) :
+# seuls les MP3 de public/audio/voice/ sont commités
+/docs/voix/prises/
+/docs/voix/ecoute/
+/docs/voix/casting/
+/docs/voix/en/
+/docs/ref-visuelle-etude
+
+# Calques bruts de l'image du site (Antigravity, docs/site/direction-artistique.md) :
+# seuls les WebP optimisés de public/site/ sont commités ; prompts-utilises.md l'est aussi
+/docs/site/calques/*.png
+/docs/site/calques/*.jpg
+/docs/site/calques/*.webp
+
+# Bruitages candidats générés sur fal.ai (scripts/sfx-generate.ts) et page d'écoute :
+# seuls les élus de public/audio/sfx|ambience/ et docs/audio/sfx-prompts.json sont commités
+/docs/audio/candidats/
+/docs/audio/ecoute/

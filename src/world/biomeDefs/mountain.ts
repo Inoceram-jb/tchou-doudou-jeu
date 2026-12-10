@@ -1,0 +1,42 @@
+import type { BiomeDefinition } from '../biomes';
+
+export const mountain: BiomeDefinition = {
+  id: 'mountain',
+  sky: '#B8E2FA',
+  fog: '#D2E7F3',
+  ground: { low: '#8CC47A', high: '#A7A3AE', pattern: 'mountain' },
+  terrain: { amplitude: 14, scale: 110, snowLine: 9 },
+  decor: [
+    { kind: 'snowPine', weight: 4 },
+    { kind: 'pineTree', weight: 2 },
+    { kind: 'rock', weight: 3 },
+    { kind: 'chalet', weight: 0.5 },
+    { kind: 'flowers', weight: 0.6 },
+  ],
+  density: 3,
+  fences: 0,
+  trackElevation: 8,
+  features: [
+    { kind: 'viaduct', weight: 2 },
+    { kind: 'tunnel', weight: 3 },
+  ],
+  tunnelMound: 'grass',
+  hills: { height: 75, color: '#B6C3D8', peaks: true },
+  ambience: {
+    day: { wind: 0.7, bells: 0.5, birds: 0.15 },
+    night: { wind: 0.45, crickets: 0.35, bells: 0.15 },
+  },
+  music: { day: 'mountain_day', night: 'mountain_night' },
+  icon: '⛰️',
+  sticker: 'mountain',
+  agents: { cow: 2, sheep: 1, bird: 1, marmot: 2, goat: 3, owl: 1 },
+  events: { cowOnTrack: 1, balloon: 2, herd: 2, plane: 2, shootingStar: 3 },
+  herdKind: 'goat',
+  countAnimals: [],
+  fireflies: 0,
+  canWater: true,
+  fireworks: false,
+  sunGlow: 0,
+  precipitation: 'snow',
+  rarity: 0,
+};

@@ -1,0 +1,67 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #9fd3f5;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  /* Dans le navigateur d'un téléphone (addendum 0.8 D), `vh` compte la place des barres
+     repliées : la hauteur visible est celle du rendu (`innerHeight`), sans étirement. */
+  height: 100dvh;
+  touch-action: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Au doigt (addendum 0.8 §3) : ni rebond, ni loupe, ni sélection, ni menu de l'appui long, ni
+   reflet du toucher ; les champs du menu parent restent saisissables. */
+html {
+  overscroll-behavior: none;
+}
+/* Double appui (Safari iOS, après 0.8 D) : la page elle-même refuse le zoom, au cas où Safari ne
+   retrouve pas le bouton touché (calques composités) ; parade principale : `pageGuards.ts`. La
+   carte du menu parent défile toujours : un conteneur qui défile repart de `auto`. */
+html,
+body {
+  touch-action: none;
+}
+#game,
+#hud {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#hud input,
+#hud textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.debug-overlay {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  max-width: min(560px, calc(100vw - 32px));
+  font:
+    12px/1.35 ui-monospace,
+    'Cascadia Mono',
+    Consolas,
+    monospace;
+  color: #f5f7fa;
+  background: rgb(20 24 32 / 0.72);
+  border-radius: 8px;
+  white-space: pre;
+  overflow: hidden;
+}
