@@ -1011,6 +1011,22 @@
   text-align: center;
 }
 
+.site-source {
+  display: block;
+  width: fit-content;
+  margin: 4px auto 0;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 400;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.site-source:focus-visible {
+  outline: 3px solid #fff;
+  border-radius: 8px;
+}
+
 /* Téléphone */
 @media (max-width: 760px) {
   .site {

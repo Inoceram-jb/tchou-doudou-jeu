@@ -111,6 +111,7 @@ export const SITE_FR = {
     button: 'Soutenir',
   },
   footer: 'Conçu par un papa pour son fils de 4 ans.',
+  source: 'Code source sur GitHub',
 };
 
 export type SiteText = typeof SITE_FR;

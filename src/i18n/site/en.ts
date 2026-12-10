@@ -105,4 +105,5 @@ export const SITE_EN: SiteText = {
     button: 'Support',
   },
   footer: 'Made by a dad for his 4-year-old son.',
+  source: 'Source code on GitHub',
 };

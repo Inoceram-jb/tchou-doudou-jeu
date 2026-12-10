@@ -4,7 +4,7 @@ import { MAX_NAME_LENGTH } from '../save/constants';
 import { childControls, keyName, padLabel, parentControls } from './controls';
 import { heroHtml } from './heroArt';
 import { MOON_SVG, SUN_SVG } from './skyArt';
-import { supportHtml } from './support';
+import { SOURCE_URL, supportHtml } from './support';
 import { touchTipsHtml } from './touchTips';
 
 /**
@@ -182,6 +182,8 @@ export function siteHtml(locale: Locale): string {
       </ul>
     </details>
     ${supportHtml(t.support)}
-    <footer class="site-footer">${t.footer}</footer>
+    <footer class="site-footer">${t.footer}
+      <a class="site-source" href="${SOURCE_URL}" target="_blank" rel="noopener noreferrer">${t.source}</a>
+    </footer>
   </div>`;
 }

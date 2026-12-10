@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { RECORDED_NAME } from '../../src/save/constants';
-import { SUPPORT_URL } from '../../src/site/support';
+import { SOURCE_URL, SUPPORT_URL } from '../../src/site/support';
 import { watchErrors } from './support';
 
 /**
@@ -114,6 +114,21 @@ test('dons (addendum 0.9.1) : en bas de la page seulement, jamais dans le jeu', 
   await page.goto('/?jouer');
   await ready(page);
   await expect(page.locator('a[href*="ko-fi"]')).toHaveCount(0);
+});
+
+test('code source (1.0.1) : lien dans le pied de page, jamais dans le jeu', async ({ page }) => {
+  for (const [lang, name] of [
+    ['fr', 'Code source sur GitHub'],
+    ['en', 'Source code on GitHub'],
+  ]) {
+    await page.goto(`/?lang=${lang}`);
+    const link = page.locator('.site-footer').getByRole('link', { name });
+    await expect(link).toHaveAttribute('href', SOURCE_URL);
+    await expect(link).toHaveAttribute('target', '_blank');
+  }
+  await page.goto('/?jouer');
+  await ready(page);
+  await expect(page.locator('a[href*="github"]')).toHaveCount(0);
 });
 
 /** Addendum 1.0 A : la page en français ou en anglais. */

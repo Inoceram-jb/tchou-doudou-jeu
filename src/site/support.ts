@@ -6,6 +6,9 @@ import type { SiteText } from '../i18n/site';
  */
 export const SUPPORT_URL: string = 'https://ko-fi.com/honkingbadger';
 
+/** Le dépôt public (licence GPL) : lien du pied de page, jamais dans le jeu non plus. */
+export const SOURCE_URL = 'https://github.com/Inoceram-jb/tchou-doudou-jeu';
+
 /** Le bloc « Soutenir » ; rien si l'adresse est vide ou n'est pas en https. */
 export function supportHtml(t: SiteText['support'], url: string = SUPPORT_URL): string {
   if (!url.startsWith('https://')) return '';
