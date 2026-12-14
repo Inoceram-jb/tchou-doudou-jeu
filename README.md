@@ -1,6 +1,6 @@
 # Tchou-Doudou
 
-Un petit train en 3D pour les enfants de 3 à 5 ans, dans le navigateur : on conduit un train en bois
+Un petit train en 3D pour les enfants de 4 à 104 ans, dans le navigateur : on conduit un train en bois
 dans un monde sans fin (campagne, forêt, montagne, ville, désert, mer, pays des bonbons), on siffle,
 on choisit sa voie aux aiguillages, on s'arrête en gare, on croise des animaux et on remplit un album
 d'autocollants.

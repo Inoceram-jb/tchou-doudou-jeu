@@ -1,6 +1,6 @@
 # Architecture de Tchou-Doudou
 
-Jeu web 3D (Three.js, TypeScript strict, Vite) pour les enfants de 3 à 5 ans, jouable à la manette,
+Jeu web 3D (Three.js, TypeScript strict, Vite) pour les enfants de 4 à 104 ans, jouable à la manette,
 au clavier et au doigt. Interface et voix en français ou en anglais (`src/i18n/`). Le code fait foi ; cette page en donne la
 carte. Outils de capture et de mesure : [`outils.md`](outils.md).
 

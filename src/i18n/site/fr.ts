@@ -68,7 +68,8 @@ export const SITE_FR = {
     numpad: 'pavé numérique',
     to: 'à',
     mouse: 'et la souris pour toucher le monde',
-    keys: { Space: 'Espace', Enter: 'Entrée' },
+    /** KeyW et KeyA sont des positions : Z et Q sur un clavier français (addendum 1.0.2). */
+    keys: { Space: 'Espace', Enter: 'Entrée', KeyW: 'Z', KeyA: 'Q' },
   },
   tips: {
     heading: 'Sur tablette ou téléphone',

@@ -45,10 +45,16 @@ export const RIG = {
   cabLookAhead: 25,
   cabLookHeight: 1.6,
   cabShake: 0.02,
-  /** Ciel : comme un oiseau, en avance sur le train dans le sens du mouvement. */
-  skyHeight: 45,
-  skyAhead: 12,
-  skyBack: 22,
+  /**
+   * Ciel (addendum 1.0.2 : oblique, plus de plongée verticale) : comme un drone, haut et derrière
+   * le dernier véhicule dans le sens du mouvement, regard à ≈ 18° sous l'horizontale
+   * (atan(20 / 64)) ; avec 50° d'ouverture, l'horizon reste dans le haut de l'image et la queue
+   * au-dessus du bord bas (à 25 m, sous 39°), quelle que soit la longueur du train.
+   */
+  skyHeight: 20,
+  skyBack: 25,
+  /** Distance au sol, le long de la voie, de l'œil au point regardé. */
+  skyLook: 64,
   skyTau: 0.6,
   /** Pendant un aiguillage : élévation (et recul) de chaque vue (les deux latérales ensemble). */
   raise: { diorama: [4, 5], cab: [2, 3], sky: [6, 6] } as Record<
@@ -270,20 +276,21 @@ export class CameraRig {
     pose.target.y = input.path.heightAt(s) + RIG.cabLookHeight;
   }
 
-  /** Ciel : haut au-dessus de la voie, en avance dans le sens du mouvement. */
+  /** Ciel : haut, derrière le dernier véhicule, le regard vers l'avant et l'horizon. */
   private updateSky(input: RigInput, first: boolean): void {
     const dir = input.reversing ? -1 : 1;
-    const anchor = input.reversing ? input.tailS - RIG.skyAhead : input.frontS + RIG.skyAhead;
+    const rear = input.reversing ? input.frontS : input.tailS;
     const [up, back] = RIG.raise.sky;
-    input.path.sample(anchor - dir * (RIG.skyBack + back * this.raise), this.p);
+    const eyeS = rear - dir * (RIG.skyBack + back * this.raise);
+    input.path.sample(eyeS, this.p);
     this.goalEye.x = this.p.x;
     this.goalEye.z = this.p.z;
-    input.path.sample(anchor, this.p);
-    const y = input.path.heightAt(anchor);
-    this.goalEye.y = y + RIG.skyHeight + up * this.raise;
+    this.goalEye.y = input.path.heightAt(eyeS) + RIG.skyHeight + up * this.raise;
+    const lookS = eyeS + dir * RIG.skyLook;
+    input.path.sample(lookS, this.p);
     this.goalLook.x = this.p.x;
     this.goalLook.z = this.p.z;
-    this.goalLook.y = y;
+    this.goalLook.y = input.path.heightAt(lookS);
     this.follow(this.poses.sky, first ? 0 : RIG.skyTau, input.dt);
   }
 

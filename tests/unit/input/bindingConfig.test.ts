@@ -46,6 +46,20 @@ describe('configuration des touches : fusion avec les tables par défaut (addend
     expect(merged.chords).toEqual(P1_PAD.chords);
   });
 
+  it('au clavier, WASD reste en second quand le parent change une flèche (addendum 1.0.2)', () => {
+    const merged = table(mergeBindings(KEYBOARD, { ACCELERATE: 'KeyX' }));
+    expect(merged.KeyX).toBe('ACCELERATE');
+    expect(merged.KeyW).toBe('ACCELERATE');
+    expect(merged.ArrowUp).toBeUndefined();
+  });
+
+  it('une lettre de WASD prise par une autre action quitte la conduite', () => {
+    const merged = table(mergeBindings(KEYBOARD, { WHISTLE: 'KeyW' }));
+    expect(merged.KeyW).toBe('WHISTLE');
+    expect(merged.ArrowUp).toBe('ACCELERATE');
+    expect(merged.Space).toBeUndefined();
+  });
+
   it('au clavier, Ctrl+P reste au menu parent et Entrée du pavé au dépôt', () => {
     const merged = table(mergeBindings(KEYBOARD, { DEPOT: 'KeyD' }));
     expect(merged.KeyD).toBe('DEPOT');

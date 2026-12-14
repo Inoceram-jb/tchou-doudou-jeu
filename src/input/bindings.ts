@@ -67,6 +67,11 @@ export const P1_KEYBOARD: BindingSet = {
     { control: 'ArrowDown', action: 'BRAKE' },
     { control: 'ArrowLeft', action: 'JUNCTION_LEFT' },
     { control: 'ArrowRight', action: 'JUNCTION_RIGHT' },
+    // WASD en second (addendum 1.0.2) : des positions, donc ZQSD sur un clavier français.
+    { control: 'KeyW', action: 'ACCELERATE' },
+    { control: 'KeyS', action: 'BRAKE' },
+    { control: 'KeyA', action: 'JUNCTION_LEFT' },
+    { control: 'KeyD', action: 'JUNCTION_RIGHT' },
     { control: 'Space', action: 'WHISTLE' },
     { control: 'KeyC', action: 'CAMERA' },
     { control: 'Enter', action: 'DEPOT' },

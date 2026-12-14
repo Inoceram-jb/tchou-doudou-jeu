@@ -66,7 +66,7 @@ export const SITE_EN: SiteText = {
     numpad: 'number pad',
     to: 'to',
     mouse: 'and the mouse to touch the world',
-    keys: { Space: 'Space', Enter: 'Enter' },
+    keys: { Space: 'Space', Enter: 'Enter', KeyW: 'W', KeyA: 'A' },
   },
   tips: {
     heading: 'On a tablet or phone',

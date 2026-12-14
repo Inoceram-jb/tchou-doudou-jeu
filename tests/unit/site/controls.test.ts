@@ -52,6 +52,15 @@ describe('rappel des commandes', () => {
     expect(padLabel('VIEW')).toBe('View');
   });
 
+  it('WASD en second : ZQSD sur la page en français, WASD en anglais (addendum 1.0.2)', () => {
+    const keys = (action: Action) => rows.find((r) => r.actions.includes(action))!.keys;
+    expect(keys('ACCELERATE')).toEqual(['ArrowUp', 'KeyW']);
+    expect(keys('JUNCTION_LEFT').map((k) => keyName(k, t))).toEqual(['←', '→', 'Q', 'D']);
+    expect(keyName('KeyW', t)).toBe('Z');
+    expect(keyName('KeyW', SITE_EN.controls)).toBe('W');
+    expect(keyName('KeyA', SITE_EN.controls)).toBe('A');
+  });
+
   it('menu parent : View + Menu 3 secondes, ou Ctrl + P', () => {
     const { menu } = parentControls(t);
     const chord = P1_PAD.chords.find((c) => c.action === 'PARENT_MENU')!;

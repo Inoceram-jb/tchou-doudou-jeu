@@ -137,16 +137,36 @@ describe('Chaque vue cadre le train à sa façon', () => {
     expect(o.fov).toBeGreaterThan(rig.fovOf('chase'));
   });
 
-  it('ciel : vue plongeante haute (≈ 45 m)', () => {
+  /** Angle sous l'horizontale (degrés) sous lequel l'œil voit le point (x, sol) de la voie. */
+  const depression = (o: { position: Vec3 }, x: number): number =>
+    (Math.atan2(o.position.y - ground, Math.abs(x - o.position.x)) * 180) / Math.PI;
+
+  it('ciel (addendum 1.0.2) : haut, derrière la queue, regard oblique (≈ 18°)', () => {
     const o = settle('sky');
-    expect(o.position.y).toBeGreaterThan(40);
-    expect(o.position.y).toBeLessThan(50);
-    expect(o.target.y).toBeLessThan(2);
+    expect(o.position.y).toBeGreaterThan(15);
+    expect(o.position.y).toBeLessThan(30);
+    expect(o.position.x).toBeLessThan(83); // derrière la queue (tailS = 83)
+    expect(pitchDegrees(o)).toBeGreaterThan(14);
+    expect(pitchDegrees(o)).toBeLessThan(22);
+  });
+
+  it('ciel : tout le train dans l’image, et l’horizon aussi', () => {
+    const o = settle('sky');
+    const half = o.fov / 2;
+    const pitch = pitchDegrees(o);
+    // L'horizon (0°) sous le bord haut, avec de la marge.
+    expect(pitch - half).toBeLessThan(-5);
+    // La queue et la loco entre les bords haut et bas.
+    for (const x of [83, 100]) {
+      expect(depression(o, x)).toBeLessThan(pitch + half - 3);
+      expect(depression(o, x)).toBeGreaterThan(pitch - half);
+    }
   });
 
   it('en marche arrière, la vue du ciel regarde dans le sens du mouvement', () => {
     goTo('sky');
     run(4, 100, { reversing: true });
+    expect(rig.output.position.x).toBeGreaterThan(100); // derrière la loco, qui ferme la marche
     expect(rig.output.target.x).toBeLessThan(83);
   });
 });

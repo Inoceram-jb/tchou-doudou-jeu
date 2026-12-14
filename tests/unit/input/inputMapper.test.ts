@@ -137,6 +137,11 @@ describe('InputMapper — clavier J1 de secours', () => {
     ['ArrowDown', 'BRAKE'],
     ['ArrowLeft', 'JUNCTION_LEFT'],
     ['ArrowRight', 'JUNCTION_RIGHT'],
+    // WASD (ZQSD sur un clavier français : `event.code` est la position), addendum 1.0.2
+    ['KeyW', 'ACCELERATE'],
+    ['KeyS', 'BRAKE'],
+    ['KeyA', 'JUNCTION_LEFT'],
+    ['KeyD', 'JUNCTION_RIGHT'],
     ['Space', 'WHISTLE'],
     ['KeyC', 'CAMERA'],
     ['Enter', 'DEPOT'],
